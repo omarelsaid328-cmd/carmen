@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carmen · عربيات زفاف</title>
-<meta name="description" content="مكتب كارمن لعربيات الزفاف · عربيات فخمة للزفة، طلب أونلاين من غير دفع، والمكتب بيكلمك ويأكد الحجز.">
+<title>الجواهري كار · عربيات زفاف</title>
+<meta name="description" content="مكتب الجواهري كار (El-Gawhary Car) لعربيات الزفاف · عربيات فخمة للزفة، طلب أونلاين من غير دفع، والمكتب بيكلمك ويأكد الحجز.">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23c9a96a' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="Carmen · عربيات زفاف">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23c9a96a' text-anchor='middle' font-weight='700'%3E%D8%AC%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="الجواهري كار · عربيات زفاف">
 <meta property="og:description" content="عربيات زفة فخمة. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,10 +67,14 @@ h1,h2,h3,h4,p{margin:0}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
 .brand b{
-  font-family:var(--latin);font-weight:400;font-size:26px;letter-spacing:.16em;
-  color:var(--ivory);text-transform:none;line-height:1;
+  font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:0;
+  color:var(--ivory);text-transform:none;line-height:1.15;white-space:nowrap;
 }
-.brand i{font-style:normal;font-family:var(--serif);font-size:13px;color:var(--gold);opacity:.85}
+.brand i{
+  font-style:normal;font-family:var(--latin);font-size:10.5px;color:var(--gold);opacity:.85;
+  letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+}
+@media(max-width:600px){.brand i{display:none}}
 .nav{display:none;gap:26px;align-items:center}
 .nav a{font-size:13.5px;color:var(--muted);transition:color .25s}
 .nav a:hover{color:var(--ivory)}
@@ -109,10 +113,13 @@ h1,h2,h3,h4,p{margin:0}
   background:linear-gradient(180deg,#fbf7ef 0%,#e8dcc4 46%,#c9a96a 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
+.wordmark.ar{
+  font-family:var(--serif);font-weight:400;font-size:clamp(46px,13vw,118px);line-height:1.12;letter-spacing:0;
+}
 .wordmark-ar{
   -webkit-text-fill-color:#c9a96a;
-  display:block;font-family:var(--serif);font-size:clamp(17px,4.4vw,24px);color:var(--gold);
-  letter-spacing:.06em;margin-block-start:10px;opacity:.9;
+  display:block;font-family:var(--latin);font-size:clamp(10px,2.6vw,14px);color:var(--gold);
+  text-transform:uppercase;letter-spacing:.26em;margin-block-start:16px;opacity:.9;
 }
 .hero-sub{
   margin:26px auto 0;max-width:34ch;color:var(--muted);font-weight:300;
@@ -157,7 +164,7 @@ h1,h2,h3,h4,p{margin:0}
   overflow:hidden;transition:border-color .45s,transform .45s,box-shadow .45s;
 }
 .car:hover{border-color:rgba(201,169,106,.5);transform:translateY(-3px);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
-.car-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:
+.car-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:
   radial-gradient(120% 90% at 50% 20%,#1d1c1f 0%,#101011 60%,#0a0a0b 100%)}
 .car-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .car:hover .car-media img{transform:scale(1.05)}
@@ -171,12 +178,39 @@ h1,h2,h3,h4,p{margin:0}
 .car-name{font-family:var(--serif);font-size:21px;line-height:1.4}
 .car-tag{font-size:12.5px;color:var(--muted-2);font-weight:300;min-height:1.4em}
 .car-foot{margin-block-start:auto;padding-block-start:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.car-price{font-size:12.5px;color:var(--gold);letter-spacing:.02em}
 .car-go{
   font-size:12.5px;color:var(--ivory);display:inline-flex;align-items:center;gap:7px;
   padding-block-end:3px;border-block-end:1px solid var(--gold-dim);transition:border-color .3s,color .3s
 }
 .car:hover .car-go{border-color:var(--gold);color:var(--gold-2)}
+
+/* ---------- car filter + gallery thumbs + detail band ---------- */
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:30px}
+.cat{
+  font-family:inherit;font-size:12.5px;letter-spacing:.02em;padding:9px 16px;cursor:pointer;
+  color:var(--muted);background:transparent;border:1px solid rgba(201,169,106,.26);border-radius:999px;
+  transition:color .3s,border-color .3s,background .3s
+}
+.cat:hover{color:var(--ivory);border-color:rgba(201,169,106,.6)}
+.cat[aria-pressed="true"]{color:#0b0b0c;background:var(--gold);border-color:var(--gold)}
+.car-top{position:relative}
+.car-thumbs{
+  position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:6px;
+  padding:5px;background:rgba(8,8,9,.5);backdrop-filter:blur(6px);border:1px solid rgba(201,169,106,.18)
+}
+.car-thumbs .th3{
+  width:46px;height:46px;padding:0;border:1px solid rgba(255,255,255,.14);background:#0a0a0b;
+  overflow:hidden;cursor:pointer;opacity:.78;transition:opacity .3s,border-color .3s
+}
+.car-thumbs .th3 img{width:100%;height:100%;object-fit:cover;display:block}
+.car-thumbs .th3:hover,.car-thumbs .th3.on{opacity:1;border-color:var(--gold)}
+.band{display:grid;grid-template-columns:1fr;gap:0;margin-block-start:56px;border:1px solid rgba(201,169,106,.16);overflow:hidden;background:linear-gradient(180deg,#121214,#0d0d0f)}
+@media(min-width:820px){.band{grid-template-columns:1.15fr 1fr}}
+.band-media{position:relative;aspect-ratio:3/2;overflow:hidden}
+.band-media img{width:100%;height:100%;object-fit:cover;display:block}
+.band-copy{padding:26px 24px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.band-title{font-family:var(--serif);font-weight:400;font-size:clamp(22px,5vw,30px);line-height:1.4}
+.band-copy p{color:var(--muted);font-weight:300;font-size:14.5px;line-height:1.85;max-width:44ch}
 
 /* ---------- video ---------- */
 .film{margin-block-start:40px;position:relative;border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden;background:#0a0a0b}
@@ -216,8 +250,19 @@ h1,h2,h3,h4,p{margin:0}
 /* ---------- footer ---------- */
 .foot{border-block-start:1px solid var(--line);padding-block:34px;background:#08080a}
 .foot-in{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:12px;color:var(--muted-2)}
-.foot b{font-family:var(--latin);font-size:20px;letter-spacing:.2em;color:var(--ivory);font-weight:400}
+.foot b{font-family:var(--serif);font-size:21px;letter-spacing:0;color:var(--ivory);font-weight:400}
 .foot a{color:var(--muted)}
+.foot-social{display:flex;gap:14px}
+.fb-link{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);
+  border:1px solid rgba(201,169,106,.32);padding:8px 14px;transition:border-color .3s,color .3s,background .3s
+}
+.fb-link:hover{border-color:var(--gold);color:var(--ivory);background:rgba(201,169,106,.1)}
+.fb-ico{width:12px;height:12px;flex:none}
+.fb-inline{display:inline-flex;align-items:center;gap:7px;color:var(--ivory)}
+.fb-inline .fb-ico{width:11px;height:11px;color:var(--gold)}
+.fb-inline b{font-weight:400;border-block-end:1px solid var(--gold-dim);padding-block-end:2px}
+.fb-inline:hover b{border-color:var(--gold);color:var(--gold-2)}
 
 /* ---------- booking ---------- */
 .book{min-height:100svh;padding-block:96px 60px}
@@ -247,6 +292,7 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
   background:rgba(255,255,255,.015);transition:border-color .25s,background .25s;text-align:start;width:100%
 }
 .pick-opt[aria-pressed=true]{border-color:var(--gold);background:rgba(201,169,106,.09)}
+.pick-opt .th{width:46px;height:46px;object-fit:cover;border:1px solid rgba(201,169,106,.25);flex:0 0 auto}
 .pick-opt .dot{width:14px;height:14px;border:1px solid var(--gold-dim);border-radius:50%;flex:0 0 auto;display:grid;place-items:center}
 .pick-opt[aria-pressed=true] .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .pick-opt .t{font-size:14px;display:block;line-height:1.5}
@@ -334,8 +380,8 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 <body>
 <header class="head" id="head">
   <div class="wrap head-in">
-    <a class="brand" href="#/" aria-label="Carmen، الصفحة الرئيسية">
-      <b>Carmen</b><i>عربيات زفاف</i>
+    <a class="brand" href="#/" aria-label="الجواهري كار، الصفحة الرئيسية">
+      <b>الجواهري كار</b><i>El-Gawhary Car</i>
     </a>
     <nav class="nav" aria-label="روابط الموقع">
       <a href="#cars">العربيات</a>
@@ -350,37 +396,60 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <b>Carmen</b>
+    <b>الجواهري كار</b>
     <div>مكتب عادل الجوهري لعربيات الزفاف</div>
+    <div class="foot-social" id="foot-social"></div>
     <div class="foot-links" id="foot-links"></div>
-    <div style="opacity:.6">© <span id="year"></span> Carmen · كل الحقوق محفوظة</div>
+    <div style="opacity:.6">© <span id="year"></span> الجواهري كار · كل الحقوق محفوظة</div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- صور العربيات: كل ملف فيه مجموعة صور base64 -->
+<script src="assets/data-1.js"></script>
+<script src="assets/data-2.js"></script>
+<script src="assets/data-3.js"></script>
+<script src="assets/data-4.js"></script>
+<script src="assets/data-5.js"></script>
+
 <script>
 /* =======================================================================
-   Carmen — wedding car rental site
+   الجواهري كار (El-Gawhary Car) — wedding car rental site
    Single file. No build step. Arabic RTL.
    -----------------------------------------------------------------------
    CONFIG: everything the office owns lives here. Fill it when the real
    facts arrive; nothing else needs touching.
    ======================================================================= */
 const CONFIG = {
-  brandLatin: "Carmen",
-  brandArabic: "كارمن",
+  brandLatin: "El-Gawhary Car",
+  brandArabic: "الجواهري كار",
   ownerName: "عادل الجوهري",
   phone: "",          // TODO من عمر: رقم المكتب
   whatsapp: "",       // TODO: واتساب المكتب (لو مختلف)
   address: "",        // TODO: عنوان المكتب
   hours: "",          // TODO: مواعيد الشغل
+  facebook: "https://www.facebook.com/off.dola/",
   video: "",          // TODO: فيديو العربيات
-  // كل عربية: الاسم، وصف قصير، صورة، والسعر (سيب السعر فاضي لو مش عايز تعرضه)
+  // قائمة العربيات. عدّل الاسم أو الوصف من هنا بس، وكل حاجة في الموقع هتتغير معاها.
+  // أول صورة في كل عربية هي الرئيسية، والباقي بيظهر كمعرض صغير تحتها.
   cars: [
-    { id: "c1", name: "عربية الزفة",  tag: "زفة العروسين",  photo: "", price: "", shape: 0 },
-    { id: "c2", name: "عربية العروسة", tag: "للعروسة ووصيفاتها", photo: "", price: "", shape: 1 },
-    { id: "c3", name: "عربية الضيوف",  tag: "لأهل العروسين", photo: "", price: "", shape: 2 }
+    { id: "ghost-r", name: "رولز رويس جوست أحمر", tag: "أحمر · فئة فخمة", cat: "فخمة", photos: ["rghost-1", "rghost-2", "rghost-4", "rghost-3"], shape: 0 },
+    { id: "maybach", name: "مرسيدس مايباخ", tag: "فئة فخمة", cat: "فخمة", photos: ["maybach-1", "maybach-3", "maybach-2"], shape: 2 },
+    { id: "limo", name: "كرايسلر 300 ليموزين", tag: "ليموزين طويلة", cat: "ليموزين", photos: ["limo-2", "limo-1", "limo-3", "limo-4"], shape: 3 },
+    { id: "troc", name: "فولكس فاجن T-Roc كابريوليه", tag: "كابريوليه", cat: "كابريوليه", photos: ["troc-1", "troc-4", "troc-5", "troc-6", "troc-2", "troc-3"], shape: 0 },
+    { id: "c300", name: "كرايسلر 300 (وش جوست)", tag: "سيدان · وش رولز", cat: "سيدان", photos: ["c300-1", "c300-2", "c300-3", "c300-4", "c300-5"], shape: 4 },
+    { id: "eclass", name: "مرسيدس E-Class", tag: "سيدان · أسود", cat: "سيدان", photos: ["eclass-1"], shape: 2 },
+    { id: "x6", name: "بي إم دبليو X6", tag: "SUV", cat: "SUV", photos: ["x6-1"], shape: 3 },
+    { id: "cclass", name: "مرسيدس C-Class", tag: "سيدان", cat: "سيدان", photos: ["cclass-1", "cclass-2"], shape: 0 },
+    { id: "m3", name: "بي إم دبليو M3", tag: "سيدان رياضي", cat: "سيدان", photos: ["m3-1", "m3-3", "m3-2", "m3-4"], shape: 1 },
+    { id: "aclass-b", name: "مرسيدس A-Class أسود", tag: "سيدان · أسود", cat: "سيدان", photos: ["aclassb-1", "aclassb-3", "aclassb-2"], shape: 2 },
+    { id: "aclass-w", name: "مرسيدس A-Class أبيض", tag: "سيدان", cat: "سيدان", photos: ["aclassw-1"], shape: 3 },
+    { id: "elantra", name: "هيونداي إلنترا", tag: "سيدان", cat: "سيدان", photos: ["elantra-1", "elantra-2", "elantra-4", "elantra-5", "elantra-3"], shape: 0 },
+    { id: "citroen", name: "سيتروين C5 إيركروس", tag: "SUV", cat: "SUV", photos: ["citroen-1", "citroen-2", "citroen-4"], shape: 1 },
+    { id: "evoque", name: "رينج روفر إيفوك", tag: "SUV", cat: "SUV", photos: ["evoque-1"], shape: 2 },
+    { id: "tucson", name: "هيونداي توسان", tag: "SUV", cat: "SUV", photos: ["tucson-1", "tucson-4", "tucson-2", "tucson-3"], shape: 3 },
+    { id: "hummer", name: "هامر H2", tag: "SUV", cat: "SUV", photos: ["hummer-1", "hummer-2"], shape: 0 }
   ]
 };
 
@@ -417,6 +486,7 @@ const el = (tag, attrs = {}, html = "") => {
   if (html) n.innerHTML = html;
   return n;
 };
+const FBICON = `<svg class="fb-ico" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = v => (v ? esc(v) : "");
 const SHAPES = [
@@ -452,6 +522,9 @@ const SHAPES = [
 </svg>`
 ];
 const carSvg = i => SHAPES[i % SHAPES.length];
+// غلاف العربية: أول صورة في القائمة، أو photo لوحدها
+const IMG = k => (window.CAR_IMG && window.CAR_IMG[k]) || "";
+const cover = c => IMG((c.photos && c.photos[0]) || c.photo || "");
 const fmtDate = iso => {
   if (!iso) return "·";
   const d = new Date(iso + "T00:00:00");
@@ -512,28 +585,35 @@ const Owner = {
 <script>
 /* =========================== HOME =========================== */
 function viewHome() {
-  const cars = CONFIG.cars.map((c, i) => `
-    <article class="car rv">
-      <a class="car-media" href="#/book?car=${encodeURIComponent(c.id)}" aria-label="اطلب ${esc(c.name)}">
-        ${c.photo
-          ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">`
-          : `<div class="car-ph">${carSvg(c.shape ?? i)}<span>الصور قريبًا</span></div>`}
-      </a>
+  const cats = [...new Set(CONFIG.cars.map(c => c.cat).filter(Boolean))];
+  const cars = CONFIG.cars.map((c, i) => {
+    const ph = (c.photos || []).filter(Boolean);
+    const thumbs = ph.slice(1, 6);
+    return `
+    <article class="car rv" data-cat="${esc(c.cat || "")}">
+      <div class="car-top">
+        <a class="car-media" href="#/book?car=${encodeURIComponent(c.id)}" aria-label="اطلب ${esc(c.name)}">
+          ${IMG(ph[0])
+            ? `<img class="car-hero" src="${IMG(ph[0])}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
+            : `<div class="car-ph">${carSvg(c.shape ?? i)}<span>الصور قريبًا</span></div>`}
+        </a>
+        ${thumbs.filter(p => IMG(p)).length ? `<div class="car-thumbs">${thumbs.filter(p => IMG(p)).map(p => `<button type="button" class="th3" data-src="${IMG(p)}" aria-label="صورة تانية"><img src="${IMG(p)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}
+      </div>
       <div class="car-body">
         <h3 class="car-name">${esc(c.name)}</h3>
         <p class="car-tag">${esc(c.tag || "")}</p>
         <div class="car-foot">
-          <span class="car-price">${c.price ? esc(c.price) : ""}</span>
           <a class="car-go" href="#/book?car=${encodeURIComponent(c.id)}">اطلب <span aria-hidden="true">←</span></a>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;}).join("");
 
   const contact = [
     CONFIG.phone ? `<div class="contact-row"><span>تليفون</span><a href="tel:${esc(CONFIG.phone)}" dir="ltr"><b>${esc(CONFIG.phone)}</b></a></div>` : "",
     CONFIG.whatsapp ? `<div class="contact-row"><span>واتساب</span><a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" dir="ltr"><b>${esc(CONFIG.whatsapp)}</b></a></div>` : "",
     CONFIG.address ? `<div class="contact-row"><span>العنوان</span><b>${esc(CONFIG.address)}</b></div>` : "",
-    CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : ""
+    CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : "",
+    CONFIG.facebook ? `<div class="contact-row"><span>فيسبوك</span><a class="fb-inline" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer">${FBICON}<b>صفحتنا على فيسبوك</b></a></div>` : ""
   ].filter(Boolean).join("");
 
   return `
@@ -542,7 +622,7 @@ function viewHome() {
     <div class="wrap hero-in">
       <div class="hero-mark" aria-hidden="true"></div>
       <span class="eyebrow">مكتب عربيات زفاف</span>
-      <h1 class="wordmark">${esc(CONFIG.brandLatin)}<span class="wordmark-ar">${esc(CONFIG.brandArabic)}</span></h1>
+      <h1 class="wordmark ar">${esc(CONFIG.brandArabic)}<span class="wordmark-ar">${esc(CONFIG.brandLatin)}</span></h1>
       <p class="hero-sub">عربيات زفة فخمة للعروسين والضيوف. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز بنفسه.</p>
       <div class="hero-acts">
         <a class="btn btn-gold" href="#/book">اختار عربيتك</a>
@@ -560,9 +640,22 @@ function viewHome() {
       <div class="sec-head rv">
         <div class="kicker">العربيات</div>
         <h2 class="sec-title">اختار العربية اللي هتزفّك</h2>
-        <p class="sec-sub">كل عربية بتتجهز وبتتنضف وبتتزين قبل ميعادك. اضغط على العربية وشوف تفاصيلها وابعت طلبك في دقيقة.</p>
+        <p class="sec-sub">كل عربية بتتجهز وبتتنضف وبتتزين قبل ميعادك. ${CONFIG.cars.length} عربية تحت أمرك، اضغط على أي واحدة وشوف صورها وابعت طلبك في دقيقة.</p>
+      </div>
+      <div class="cat-row rv" role="group" aria-label="تصفية العربيات">
+        <button type="button" class="cat" data-c="all" aria-pressed="true">الكل</button>
+        ${cats.map(k => `<button type="button" class="cat" data-c="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("")}
       </div>
       <div class="cars">${cars}</div>
+
+      <div class="band rv">
+        ${IMG("detail-1") ? `<div class="band-media"><img src="${IMG("detail-1")}" alt="فرش العربية من جوه" loading="lazy" decoding="async"></div>` : ""}
+        <div class="band-copy">
+          <div class="kicker">من جوّه</div>
+          <h3 class="band-title">التفاصيل اللي بتفرق</h3>
+          <p>فرش نضيف، إضاءة هادية، وزينة بتتعمل قبل ميعادك. شوف صور كل عربية قبل ما تختار، ولو عايز حاجة مخصوص قولها للمكتب.</p>
+        </div>
+      </div>
 
       <div class="film rv">
         ${CONFIG.video
@@ -581,7 +674,7 @@ function viewHome() {
       <div class="steps rv">
         <div class="step"><div class="step-n">01</div><div><h3>اختار العربية واليوم</h3><p>شوف العربيات، حدد التاريخ والساعة اللي يناسبوك.</p></div></div>
         <div class="step"><div class="step-n">02</div><div><h3>ابعت طلبك</h3><p>اكتب مكان الاستلام ورقمك، والطلب يوصل للمكتب على طول.</p></div></div>
-        <div class="step"><div class="step-n">03</div><div><h3>المكتب بيكلمك</h3><p>بنكلمك نتأكد من التفاصيل والسعر، وبعدها الحجز يبقى مؤكد.</p></div></div>
+        <div class="step"><div class="step-n">03</div><div><h3>المكتب بيكلمك</h3><p>بنكلمك نتأكد من التفاصيل، وبعدها الحجز يبقى مؤكد.</p></div></div>
         <div class="step"><div class="step-n">04</div><div><h3>يوم الفرح</h3><p>العربية توصلك في الميعاد، متزينة وجاهزة للزفة.</p></div></div>
       </div>
     </div>
@@ -591,7 +684,7 @@ function viewHome() {
     <div class="wrap about">
       <div class="rv">
         <div class="kicker">المكتب</div>
-        <h2 class="sec-title">كارمن · عربيات زفاف</h2>
+        <h2 class="sec-title">الجواهري كار · عربيات زفاف</h2>
         <p class="quote">اليوم ده مش بيتكرر، والعربية جزء من الصور اللي هتفضل معاكوا العمر كله.</p>
         <p>المكتب بيديره ${esc(CONFIG.ownerName)}، وبنشتغل على إن كل تفصيلة تبقى مظبوطة: العربية نضيفة، السواق في الميعاد، والزينة على مزاج العروسة.</p>
         <p>مفيش دفع أونلاين. تبعت طلبك، إحنا نكلمك، ونتفق على كل حاجة بالتليفون.</p>
@@ -618,7 +711,7 @@ function viewBook(params) {
       <div class="sec-head">
         <div class="kicker">طلب حجز</div>
         <h1 class="sec-title">احجز عربية زفاف</h1>
-        <p class="sec-sub">املا البيانات وابعت الطلب. المكتب هيكلمك على نفس الرقم يأكد الحجز والسعر. مفيش دفع على الموقع.</p>
+        <p class="sec-sub">املا البيانات وابعت الطلب. المكتب هيكلمك على نفس الرقم يأكد الحجز. مفيش دفع على الموقع.</p>
       </div>
 
       <div class="book-grid">
@@ -631,6 +724,7 @@ function viewBook(params) {
             <div class="pick" id="car-pick" role="group" aria-label="اختار العربية">
               ${CONFIG.cars.map(c => `
                 <button type="button" class="pick-opt" data-car="${esc(c.id)}" aria-pressed="${c.id === book.carId}">
+                  ${cover(c) ? `<img class="th" src="${esc(cover(c))}" alt="" loading="lazy">` : ""}
                   <span class="dot"></span>
                   <span><span class="t">${esc(c.name)}</span><span class="s">${esc(c.tag || "")}</span></span>
                 </button>`).join("")}
@@ -769,7 +863,7 @@ function viewDone(req) {
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.5" stroke="#c9a96a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <h2>طلبك وصل للمكتب</h2>
-        <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز والسعر. لو محتاج تعدل حاجة، قوله في التليفون.</p>
+        <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز. لو محتاج تعدل حاجة، قوله في التليفون.</p>
         <div class="code">${esc(req.id)}</div>
         <div class="sum-row" style="text-align:start;border-block-end:0"><span>${esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-block-start:26px">
@@ -964,11 +1058,32 @@ function route() {
 function boot() {
   $("#year").textContent = new Date().getFullYear();
   $("#foot-links").innerHTML = `<a href="#/owner">دخول المكتب</a>`;
+  if (CONFIG.facebook) {
+    $("#foot-social").innerHTML = `<a class="fb-link" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<span>فيسبوك</span></a>`;
+  }
   const head = $("#head");
   const onScroll = () => head.classList.toggle("solid", window.scrollY > 24);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   window.addEventListener("hashchange", route);
+  document.addEventListener("click", e => {
+    const th = e.target.closest(".car-thumbs .th3");
+    if (th) {
+      const card = th.closest(".car");
+      const hero = card && card.querySelector(".car-hero");
+      if (hero) { hero.src = th.dataset.src; }
+      card.querySelectorAll(".th3").forEach(b => b.classList.toggle("on", b === th));
+      return;
+    }
+    const cat = e.target.closest(".cat");
+    if (cat) {
+      const want = cat.dataset.c;
+      document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-pressed", String(b === cat)));
+      document.querySelectorAll("#cars .car").forEach(c => {
+        c.style.display = (want === "all" || c.dataset.cat === want) ? "" : "none";
+      });
+    }
+  });
   route();
 }
 document.addEventListener("DOMContentLoaded", boot);
