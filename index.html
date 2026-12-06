@@ -699,7 +699,7 @@ function viewHome() {
       <p class="hero-sub">عربيات زفة فخمة للعروسين والضيوف. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز بنفسه.</p>
       <div class="hero-acts">
         <a class="btn btn-gold" href="#/book">اختار عربيتك</a>
-        <a class="btn btn-ghost" href="#cars">شوف العربيات</a>
+        <a class="btn btn-ghost" href="#/book?mode=mawkab">ابنِ موكبك</a>
       </div>
     </div>
     <div class="hero-meta">
@@ -850,7 +850,7 @@ function viewBook(params) {
   const pre = params.get("car") || "";
   const d = params.get("date") || "";
   const preDate = /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= todayISO() ? d : "";
-  book = { mode: "one", count: 0, slots: [], carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
+  book = { mode: params.get("mode") === "mawkab" ? "mawkab" : "one", count: 0, slots: [], carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
   return `
   <section class="book">
     <div class="wrap">
@@ -868,18 +868,18 @@ function viewBook(params) {
           <div class="field" id="f-mode">
             <label>محتاج إيه؟ <b>*</b></label>
             <div class="pick mode-pick" id="mode-pick" role="group" aria-label="نوع الطلب">
-              <button type="button" class="pick-opt" data-mode="one" aria-pressed="true">
+              <button type="button" class="pick-opt" data-mode="one" aria-pressed="${book.mode === "one"}">
                 <span class="dot"></span>
                 <span><span class="t">عربية واحدة</span><span class="s">عربية واحدة للزفة</span></span>
               </button>
-              <button type="button" class="pick-opt" data-mode="mawkab" aria-pressed="false">
+              <button type="button" class="pick-opt" data-mode="mawkab" aria-pressed="${book.mode === "mawkab"}">
                 <span class="dot"></span>
                 <span><span class="t">موكب</span><span class="s">أكتر من عربية في صف واحد</span></span>
               </button>
             </div>
           </div>
 
-          <div class="field" id="mawkab-block" hidden>
+          <div class="field" id="mawkab-block" ${book.mode === "mawkab" ? "" : "hidden"}>
             <label>كام عربية في الموكب؟</label>
             <div class="count-chips" id="count-chips" role="group" aria-label="عدد عربيات الموكب">
               ${[2, 3, 4, 5, 6].map(n => `<button type="button" class="chip" data-count="${n}" aria-pressed="false">${toAr(n)}</button>`).join("")}
@@ -892,7 +892,7 @@ function viewBook(params) {
             <div class="err">اختار عدد العربيات الأول</div>
           </div>
 
-          <div class="field" id="f-car">
+          <div class="field" id="f-car" ${book.mode === "mawkab" ? "hidden" : ""}>
             <label>العربية <b>*</b></label>
             <div class="pick" id="car-pick" role="group" aria-label="اختار العربية">
               ${CONFIG.cars.map(c => `
