@@ -93,8 +93,23 @@ h1,h2,h3,h4,p{margin:0}
 @media(min-width:860px){.nav{display:flex}.head-in{height:76px}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding-block:120px 80px}
-@media(max-width:700px){.hero{min-height:auto;padding-block:92px 84px}}
+.hero{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;padding:0;background:#0b0b0c}
+.hero-shot{position:relative;order:-1;height:min(56svh,420px);overflow:hidden}
+.hero-shot img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.hero-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.72) 62%,#0b0b0c 100%)}
+.hero-in{position:relative;z-index:2;text-align:start;padding-block:24px 42px}
+.hero-note{margin-block-start:16px;font-size:11.5px;letter-spacing:.06em;color:var(--muted-2)}
+.hero-acts{justify-content:flex-start;margin-block-start:24px}
+.hero-sub{margin:16px 0 0;max-width:38ch;text-align:start}
+.hero .eyebrow{margin-block-end:12px}
+.hero .wordmark.ar{font-size:clamp(44px,12.5vw,92px)}
+@media(min-width:820px){
+  .hero{grid-template-columns:1.02fr .98fr;align-items:center;min-height:min(92svh,860px)}
+  .hero-shot{order:2;height:100%;min-height:min(92svh,860px)}
+  .hero-shot::after{background:linear-gradient(270deg,rgba(11,11,12,0) 26%,rgba(11,11,12,.55) 62%,#0b0b0c 97%)}
+  .hero-in{padding-block:96px 80px;padding-inline-end:36px}
+  .hero .wordmark.ar{font-size:clamp(64px,6.4vw,104px)}
+}
 .hero-glow{
   position:absolute;inset-inline:50%;inset-block-start:-30%;width:min(1100px,150vw);aspect-ratio:1;
   translate:-50% 0;background:radial-gradient(circle,rgba(201,169,106,.16),rgba(201,169,106,.05) 38%,transparent 62%);
@@ -743,21 +758,18 @@ function viewHome() {
 
   return `
   <section class="hero">
-    <div class="hero-glow"></div>
+    ${IMG("ghostw-1") ? `<div class="hero-shot" aria-hidden="true"><img src="${IMG("ghostw-1")}" alt="" fetchpriority="high"></div>` : ""}
     <div class="wrap hero-in">
-      <div class="hero-mark" aria-hidden="true"></div>
-      <span class="eyebrow">مكتب عربيات زفاف</span>
+      <span class="eyebrow">مكتب عربيات زفاف · الإسكندرية</span>
       <h1 class="wordmark ar">${esc(CONFIG.brandArabic)}<span class="wordmark-ar">${esc(CONFIG.brandLatin)}</span></h1>
-      <p class="hero-sub">عربيات زفة فخمة للعروسين والضيوف. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز بنفسه.</p>
+      <p class="hero-sub">عربيات زفة فخمة للعروسين والضيوف، بنجهّزها وبنزينها قبل ميعادك. اختار عربيتك ويومك، ابعت الطلب، والمكتب بيكلمك ويأكد الحجز بنفسه.</p>
       <div class="hero-acts">
         <a class="btn btn-gold" href="#/book">اختار عربيتك</a>
         <a class="btn btn-ghost" href="#/book?mode=mawkab">ابنِ موكبك</a>
       </div>
     </div>
-    <div class="hero-meta">
-      <span>من غير دفع أونلاين</span><span>تأكيد بالتليفون</span><span>عربيات متجهزة</span>
+      <p class="hero-note">من غير دفع أونلاين · التأكيد بالتليفون · عربيات متجهزة</p>
     </div>
-    <div class="hero-rule"></div>
   </section>
 
   <section class="sec" id="cars">
