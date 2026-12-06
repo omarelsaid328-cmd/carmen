@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carmen · عربيات زفاف</title>
+<meta name="description" content="مكتب كارمن لعربيات الزفاف · عربيات فخمة للزفة، طلب أونلاين من غير دفع، والمكتب بيكلمك ويأكد الحجز.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23c9a96a' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Carmen · عربيات زفاف">
+<meta property="og:description" content="عربيات زفة فخمة. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c;
+  --ink-2:#111113;
+  --ink-3:#17171a;
+  --ivory:#f4efe6;
+  --ivory-2:#eae2d4;
+  --gold:#c9a96a;
+  --gold-2:#e6d3ab;
+  --gold-dim:rgba(201,169,106,.34);
+  --line:rgba(201,169,106,.22);
+  --muted:rgba(244,239,230,.60);
+  --muted-2:rgba(244,239,230,.42);
+  --ok:#8fb98a;
+  --warn:#d8a45f;
+  --bad:#c98a7a;
+  --serif:"Aref Ruqaa",serif;
+  --latin:"Cormorant Garamond",serif;
+  --sans:"Almarai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pad:clamp(18px,5vw,64px);
+  --maxw:1180px;
+  --r:2px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--ivory);
+  font-family:var(--sans);font-weight:400;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::selection{background:var(--gold);color:var(--ink)}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.head{
+  position:fixed;inset-block-start:0;inset-inline:0;z-index:50;
+  transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;
+  border-block-end:1px solid transparent;
+}
+.head.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(14px) saturate(120%);border-block-end-color:var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{
+  font-family:var(--latin);font-weight:400;font-size:26px;letter-spacing:.16em;
+  color:var(--ivory);text-transform:none;line-height:1;
+}
+.brand i{font-style:normal;font-family:var(--serif);font-size:13px;color:var(--gold);opacity:.85}
+.nav{display:none;gap:26px;align-items:center}
+.nav a{font-size:13.5px;color:var(--muted);transition:color .25s}
+.nav a:hover{color:var(--ivory)}
+.head-cta{
+  display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline:16px;
+  border:1px solid var(--line);color:var(--gold-2);font-size:13px;
+  transition:background .3s,border-color .3s,color .3s;
+}
+.head-cta:hover{background:rgba(201,169,106,.1);border-color:var(--gold)}
+@media(min-width:860px){.nav{display:flex}.head-in{height:76px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding-block:120px 80px}
+.hero-glow{
+  position:absolute;inset-inline:50%;inset-block-start:-30%;width:min(1100px,150vw);aspect-ratio:1;
+  translate:-50% 0;background:radial-gradient(circle,rgba(201,169,106,.16),rgba(201,169,106,.05) 38%,transparent 62%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-rule{
+  position:absolute;inset-block-end:0;inset-inline:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 20%,var(--gold-dim) 80%,transparent);
+}
+.hero-in{position:relative;text-align:center;z-index:2;width:100%}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:12px;margin-block-end:26px;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--gold-dim)}
+.hero-mark{display:flex;justify-content:center;margin-block-end:20px}
+.hero-mark::before{content:"";width:1px;height:clamp(34px,7vw,54px);background:linear-gradient(180deg,transparent,var(--gold))}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.wordmark{
+  background-size:220% 100%;animation:sheen 14s ease-in-out infinite;
+  font-family:var(--latin);font-weight:300;font-size:clamp(64px,19vw,178px);line-height:.92;
+  letter-spacing:.04em;margin:0;color:var(--ivory);
+  background:linear-gradient(180deg,#fbf7ef 0%,#e8dcc4 46%,#c9a96a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.wordmark-ar{
+  -webkit-text-fill-color:#c9a96a;
+  display:block;font-family:var(--serif);font-size:clamp(17px,4.4vw,24px);color:var(--gold);
+  letter-spacing:.06em;margin-block-start:10px;opacity:.9;
+}
+.hero-sub{
+  margin:26px auto 0;max-width:34ch;color:var(--muted);font-weight:300;
+  font-size:clamp(14.5px,3.9vw,17px);line-height:1.9;
+}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-block-start:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding-inline:30px;font-size:14.5px;font-weight:700;
+  border:1px solid transparent;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .3s,background .3s,color .3s,border-color .3s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,#e2cd9f,#c9a96a);color:#171208;box-shadow:0 10px 30px -14px rgba(201,169,106,.7)}
+.btn-gold:hover{box-shadow:0 14px 38px -12px rgba(201,169,106,.85)}
+.btn-ghost{border-color:var(--line);color:var(--ivory)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(201,169,106,.07)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.hero-meta{
+  position:absolute;inset-block-end:26px;inset-inline:0;display:flex;justify-content:center;gap:26px;
+  font-size:11.5px;letter-spacing:.14em;color:var(--muted-2);
+}
+@media(min-width:860px){.hero-meta{gap:44px}}
+
+/* ---------- sections ---------- */
+.sec{position:relative;padding-block:clamp(66px,11vw,120px);scroll-margin-top:70px}
+.sec-ivory{background:var(--ivory);color:#141210}
+.sec-head{max-width:62ch}
+.kicker{font-size:11.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-block-end:14px}
+.sec-ivory .kicker{color:#9a7b3c}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7vw,46px);line-height:1.35}
+.sec-sub{margin-block-start:14px;color:var(--muted);font-weight:300;font-size:15px;max-width:48ch}
+.sec-ivory .sec-sub{color:rgba(20,18,16,.62)}
+
+/* ---------- cars ---------- */
+.cars{display:grid;grid-template-columns:1fr;gap:18px;margin-block-start:42px}
+@media(min-width:640px){.cars{grid-template-columns:repeat(2,1fr);gap:22px}}
+@media(min-width:1000px){.cars{grid-template-columns:repeat(3,1fr)}}
+.car{
+  position:relative;display:flex;flex-direction:column;text-align:start;
+  border:1px solid rgba(201,169,106,.16);background:linear-gradient(180deg,#131315,#0e0e10);
+  overflow:hidden;transition:border-color .45s,transform .45s,box-shadow .45s;
+}
+.car:hover{border-color:rgba(201,169,106,.5);transform:translateY(-3px);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.car-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:
+  radial-gradient(120% 90% at 50% 20%,#1d1c1f 0%,#101011 60%,#0a0a0b 100%)}
+.car-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.car:hover .car-media img{transform:scale(1.05)}
+.car-ph{position:absolute;inset:0;display:grid;place-items:center}
+.car-ph svg{width:62%;max-width:210px;opacity:.34}
+.car-ph span{
+  position:absolute;inset-block-end:14px;font-size:10.5px;letter-spacing:.22em;
+  color:rgba(201,169,106,.55);text-transform:uppercase;
+}
+.car-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.car-name{font-family:var(--serif);font-size:21px;line-height:1.4}
+.car-tag{font-size:12.5px;color:var(--muted-2);font-weight:300;min-height:1.4em}
+.car-foot{margin-block-start:auto;padding-block-start:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.car-price{font-size:12.5px;color:var(--gold);letter-spacing:.02em}
+.car-go{
+  font-size:12.5px;color:var(--ivory);display:inline-flex;align-items:center;gap:7px;
+  padding-block-end:3px;border-block-end:1px solid var(--gold-dim);transition:border-color .3s,color .3s
+}
+.car:hover .car-go{border-color:var(--gold);color:var(--gold-2)}
+
+/* ---------- video ---------- */
+.film{margin-block-start:40px;position:relative;border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden;background:#0a0a0b}
+.film video,.film img{width:100%;height:100%;object-fit:cover}
+.film-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;gap:10px;padding:24px;
+  background:radial-gradient(70% 70% at 50% 40%,#191818 0%,#0b0b0c 70%)}
+.film-ph .mono{font-family:var(--latin);font-size:clamp(30px,7vw,54px);letter-spacing:.3em;color:rgba(201,169,106,.35)}
+.film-ph small{font-size:11.5px;letter-spacing:.24em;color:var(--muted-2)}
+@media(min-width:860px){.film{aspect-ratio:21/9}}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:0;margin-block-start:46px;border-block-start:1px solid rgba(20,18,16,.14)}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+  padding-block:24px;border-block-end:1px solid rgba(20,18,16,.14)
+}
+.step-n{font-family:var(--latin);font-size:26px;line-height:1;color:#9a7b3c;padding-block-start:2px}
+.step h3{font-size:16.5px;font-weight:700;margin-block-end:4px}
+.step p{font-size:14px;color:rgba(20,18,16,.6);font-weight:300;line-height:1.7}
+@media(min-width:860px){.steps{grid-template-columns:repeat(2,1fr);column-gap:56px}}
+
+/* ---------- about / contact ---------- */
+.about{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.about{grid-template-columns:1.1fr .9fr;gap:64px}}
+.about p{color:var(--muted);font-weight:300;font-size:15px;line-height:1.95;margin-block-start:16px}
+.about .quote{
+  font-family:var(--serif);font-size:clamp(19px,4.6vw,26px);line-height:1.9;color:var(--ivory);font-weight:400;
+  border-inline-start:1px solid var(--gold-dim);padding-inline-start:22px;
+}
+.contact-card{border:1px solid var(--line);padding:26px 22px;background:linear-gradient(180deg,rgba(201,169,106,.05),transparent)}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:13px;border-block-end:1px solid rgba(201,169,106,.12);font-size:14px}
+.contact-row:last-of-type{border-block-end:0}
+.contact-row span{color:var(--muted-2);font-size:12.5px}
+.contact-row b{font-weight:400;color:var(--ivory)}
+.pending{color:var(--muted-2);font-size:12.5px;font-weight:300}
+
+/* ---------- footer ---------- */
+.foot{border-block-start:1px solid var(--line);padding-block:34px;background:#08080a}
+.foot-in{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:12px;color:var(--muted-2)}
+.foot b{font-family:var(--latin);font-size:20px;letter-spacing:.2em;color:var(--ivory);font-weight:400}
+.foot a{color:var(--muted)}
+
+/* ---------- booking ---------- */
+.book{min-height:100svh;padding-block:96px 60px}
+.book-grid{display:grid;gap:26px;margin-block-start:26px}
+@media(min-width:960px){.book-grid{grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}}
+.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0));padding:clamp(18px,4.6vw,32px)}
+.panel-title{font-family:var(--serif);font-size:22px;margin-block-end:4px}
+.panel-note{font-size:12.5px;color:var(--muted-2);margin-block-end:22px}
+.field{margin-block-end:18px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-block-end:8px;letter-spacing:.02em}
+.field label b{color:var(--gold);font-weight:400}
+.inp{
+  width:100%;height:50px;background:rgba(255,255,255,.03);border:1px solid rgba(201,169,106,.22);
+  padding-inline:14px;font-size:14.5px;color:var(--ivory);transition:border-color .25s,background .25s;border-radius:var(--r)
+}
+.inp:focus{outline:0;border-color:var(--gold);background:rgba(201,169,106,.06)}
+textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line-height:1.7}
+.inp::placeholder{color:rgba(244,239,230,.28)}
+.inp[type=date],.inp[type=time]{color-scheme:dark}
+.err{color:#e0a08c;font-size:12px;margin-block-start:7px;display:none}
+.hint{font-size:11.5px;color:var(--gold);opacity:.8;margin-block-start:7px;min-height:0}
+.field.bad .inp{border-color:#c9776a}
+.field.bad .err{display:block}
+.pick{display:grid;gap:10px;margin-block-end:20px}
+.pick-opt{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(201,169,106,.18);
+  background:rgba(255,255,255,.015);transition:border-color .25s,background .25s;text-align:start;width:100%
+}
+.pick-opt[aria-pressed=true]{border-color:var(--gold);background:rgba(201,169,106,.09)}
+.pick-opt .dot{width:14px;height:14px;border:1px solid var(--gold-dim);border-radius:50%;flex:0 0 auto;display:grid;place-items:center}
+.pick-opt[aria-pressed=true] .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pick-opt .t{font-size:14px;display:block;line-height:1.5}
+.pick-opt .s{font-size:11.5px;color:var(--muted-2);display:block;line-height:1.5;margin-block-start:2px}
+.row2{display:grid;gap:0}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr;column-gap:14px}}
+.summary{position:sticky;top:96px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding-block:11px;font-size:13.5px;border-block-end:1px solid rgba(201,169,106,.12)}
+.sum-row span{color:var(--muted-2)}
+.sum-row b{font-weight:400;text-align:end}
+.sum-total{display:flex;justify-content:space-between;padding-block-start:16px;font-size:13px;color:var(--muted-2)}
+.done{max-width:520px;margin-inline:auto;text-align:center;padding-block:clamp(24px,8vh,80px) 40px}
+.done-mark{width:74px;height:74px;margin:0 auto 26px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;position:relative}
+.done-mark::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(201,169,106,.2);border-radius:50%}
+.done h2{font-family:var(--serif);font-size:28px;margin-block-end:12px}
+.done p{color:var(--muted);font-size:14.5px;font-weight:300;line-height:1.9}
+.code{
+  display:inline-block;margin-block:22px;padding:9px 20px;border:1px dashed var(--gold-dim);
+  font-family:var(--latin);font-size:19px;letter-spacing:.16em;color:var(--gold-2);direction:ltr
+}
+
+/* ---------- owner ---------- */
+.owner{min-height:100svh;padding-block:92px 60px}
+.owner .wrap{max-width:1000px}
+.auth{max-width:400px;margin:6vh auto 0}
+.owner-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-block-end:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-block-end:22px}
+.stat{border:1px solid var(--line);padding:14px;background:rgba(255,255,255,.015)}
+.stat b{display:block;font-family:var(--latin);font-size:26px;line-height:1;color:var(--gold-2)}
+.stat span{font-size:11.5px;color:var(--muted-2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:18px}
+.chip{
+  padding:8px 15px;font-size:12.5px;border:1px solid rgba(201,169,106,.18);color:var(--muted);
+  transition:.25s
+}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-2);background:rgba(201,169,106,.1)}
+.reqs{display:grid;gap:12px}
+.req{border:1px solid rgba(201,169,106,.16);background:linear-gradient(180deg,#131315,#0d0d0f);padding:16px}
+.req.new{border-color:rgba(201,169,106,.42)}
+.req-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.req-name{font-size:15.5px;font-weight:700}
+.req-sub{font-size:12px;color:var(--muted-2);margin-block-start:2px}
+.badge{font-size:11px;padding:4px 10px;border:1px solid;letter-spacing:.02em;white-space:nowrap}
+.badge.new{color:var(--gold-2);border-color:var(--gold-dim);background:rgba(201,169,106,.08)}
+.badge.confirmed{color:var(--ok);border-color:rgba(143,185,138,.4);background:rgba(143,185,138,.08)}
+.badge.cancelled{color:var(--bad);border-color:rgba(201,138,122,.35);background:rgba(201,138,122,.07)}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-block:14px}
+@media(min-width:700px){.req-grid{grid-template-columns:repeat(4,1fr)}}
+.req-grid div{font-size:13px;overflow-wrap:anywhere}
+.req-grid span{display:block;font-size:11px;color:var(--muted-2)}
+.req-acts{display:flex;gap:8px;flex-wrap:wrap;border-block-start:1px solid rgba(201,169,106,.12);padding-block-start:13px;margin-block-start:4px}
+.mini{
+  height:38px;padding-inline:14px;font-size:12.5px;border:1px solid rgba(201,169,106,.24);
+  color:var(--ivory);display:inline-flex;align-items:center;gap:7px;transition:.25s
+}
+.mini:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(201,169,106,.07)}
+.mini.ok{border-color:rgba(143,185,138,.35);color:#b8d6b3}
+.mini.ok:hover{background:rgba(143,185,138,.1);border-color:var(--ok)}
+.mini.no{border-color:rgba(201,138,122,.3);color:#d9a99a}
+.mini.no:hover{background:rgba(201,138,122,.09);border-color:var(--bad)}
+.mini.plain{border-color:rgba(244,239,230,.14);color:var(--muted)}
+.empty{text-align:center;padding:56px 20px;border:1px dashed rgba(201,169,106,.2)}
+.empty p{color:var(--muted-2);font-size:13.5px;margin-block-start:8px}
+.preview-note{
+  margin-block-start:24px;border:1px dashed rgba(201,169,106,.24);padding:13px 15px;
+  font-size:11.5px;line-height:1.8;color:var(--muted-2)
+}
+.toast{
+  position:fixed;inset-block-end:24px;inset-inline-start:50%;inset-inline-end:auto;translate:-50% 0;z-index:90;
+  width:max-content;max-width:90vw;text-align:center;
+  background:#1a1a1d;border:1px solid var(--gold-dim);color:var(--ivory);
+  padding:11px 20px;font-size:13px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none
+}
+.toast.on{opacity:1;translate:-50% -6px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#/" aria-label="Carmen، الصفحة الرئيسية">
+      <b>Carmen</b><i>عربيات زفاف</i>
+    </a>
+    <nav class="nav" aria-label="روابط الموقع">
+      <a href="#cars">العربيات</a>
+      <a href="#how">إزاي بنشتغل</a>
+      <a href="#office">المكتب</a>
+    </nav>
+    <a class="head-cta" href="#/book">اطلب عربيتك</a>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <b>Carmen</b>
+    <div>مكتب عادل الجوهري لعربيات الزفاف</div>
+    <div class="foot-links" id="foot-links"></div>
+    <div style="opacity:.6">© <span id="year"></span> Carmen · كل الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =======================================================================
+   Carmen — wedding car rental site
+   Single file. No build step. Arabic RTL.
+   -----------------------------------------------------------------------
+   CONFIG: everything the office owns lives here. Fill it when the real
+   facts arrive; nothing else needs touching.
+   ======================================================================= */
+const CONFIG = {
+  brandLatin: "Carmen",
+  brandArabic: "كارمن",
+  ownerName: "عادل الجوهري",
+  phone: "",          // TODO من عمر: رقم المكتب
+  whatsapp: "",       // TODO: واتساب المكتب (لو مختلف)
+  address: "",        // TODO: عنوان المكتب
+  hours: "",          // TODO: مواعيد الشغل
+  video: "",          // TODO: فيديو العربيات
+  // كل عربية: الاسم، وصف قصير، صورة، والسعر (سيب السعر فاضي لو مش عايز تعرضه)
+  cars: [
+    { id: "c1", name: "عربية الزفة",  tag: "زفة العروسين",  photo: "", price: "", shape: 0 },
+    { id: "c2", name: "عربية العروسة", tag: "للعروسة ووصيفاتها", photo: "", price: "", shape: 1 },
+    { id: "c3", name: "عربية الضيوف",  tag: "لأهل العروسين", photo: "", price: "", shape: 2 }
+  ]
+};
+
+/* ---------- storage ------------------------------------------------------
+   الآن: localStorage على المتصفح ده (نسخة العرض).
+   لما ننشر الموقع: بدّل الدوال التلاتة دي بنداءات API على السيرفر،
+   والباقي في الموقع كله هيشتغل زي ما هو.
+   ------------------------------------------------------------------------ */
+const KEY = "carmen.requests.v1";
+const AUTH = "carmen.owner.v1";
+const Store = {
+  async list() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  },
+  async add(req) {
+    const all = await Store.list();
+    all.unshift(req);
+    localStorage.setItem(KEY, JSON.stringify(all));
+    return req;
+  },
+  async update(id, patch) {
+    const all = await Store.list();
+    const i = all.findIndex(r => r.id === id);
+    if (i > -1) { all[i] = { ...all[i], ...patch }; localStorage.setItem(KEY, JSON.stringify(all)); }
+    return all[i];
+  }
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = "") => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v !== undefined && v !== null) n.setAttribute(k, v); }
+  if (html) n.innerHTML = html;
+  return n;
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = v => (v ? esc(v) : "");
+const SHAPES = [
+`<svg viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M6 74h248" stroke="#c9a96a" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+  <path d="M22 70v-9c0-6 4-10 10-11l26-4c9-8 22-12 37-12h63c15 0 28 4 37 12l25 4c6 1 10 5 10 11v9" stroke="#c9a96a" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M78 44h104" stroke="#c9a96a" stroke-width=".8" opacity=".7"/>
+  <path d="M120 34v36M62 34v36" stroke="#c9a96a" stroke-width=".8" opacity=".45"/>
+  <circle cx="76" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="184" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="76" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+  <circle cx="184" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+</svg>`,
+`<svg viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M6 74h248" stroke="#c9a96a" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+  <path d="M14 70v-11c0-6 4-10 10-11l22-3c8-7 18-10 30-10h106c12 0 22 3 30 10l22 3c6 1 10 5 10 11v11" stroke="#c9a96a" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M74 47h112" stroke="#c9a96a" stroke-width=".8" opacity=".7"/>
+  <path d="M118 37v34M162 37v34M74 37v34" stroke="#c9a96a" stroke-width=".8" opacity=".45"/>
+  <circle cx="66" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="194" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="66" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+  <circle cx="194" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+</svg>`,
+`<svg viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M6 74h248" stroke="#c9a96a" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+  <path d="M26 70v-14c0-5 3-9 8-10l16-3c7-11 18-17 32-17h60c14 0 25 6 32 17l16 3c5 1 8 5 8 10v14" stroke="#c9a96a" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M74 40h114" stroke="#c9a96a" stroke-width=".8" opacity=".7"/>
+  <path d="M126 26v44M78 28v42" stroke="#c9a96a" stroke-width=".8" opacity=".45"/>
+  <circle cx="72" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="190" cy="70" r="13" stroke="#c9a96a" stroke-width="1.1"/>
+  <circle cx="72" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+  <circle cx="190" cy="70" r="5" stroke="#c9a96a" stroke-width=".8" opacity=".6"/>
+</svg>`
+];
+const carSvg = i => SHAPES[i % SHAPES.length];
+const fmtDate = iso => {
+  if (!iso) return "·";
+  const d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+};
+const AR_D = "٠١٢٣٤٥٦٧٨٩";
+const toAr = s => String(s).replace(/\d/g, d => AR_D[+d]);
+const fmtTime = t => {
+  if (!t) return "·";
+  const [h, m] = t.split(":").map(Number);
+  const ap = h >= 12 ? "م" : "ص";
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return toAr(hh + ":" + String(m).padStart(2, "0")) + " " + ap;
+};
+const ago = iso => {
+  const diff = (Date.now() - new Date(iso).getTime()) / 60000;
+  if (diff < 1) return "دلوقتي";
+  if (diff < 60) return "من " + toAr(Math.round(diff)) + " دقيقة";
+  if (diff < 1440) return "من " + toAr(Math.round(diff / 60)) + " ساعة";
+  return "من " + toAr(Math.round(diff / 1440)) + " يوم";
+};
+const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const normPhone = p => String(p || "").replace(/[^\d+]/g, "").replace(/^\+?20/, "0").replace(/^0?0/, "0");
+const validPhone = p => /^01[0125]\d{8}$/.test(normPhone(p));
+
+let toastT;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+/* ---------- owner auth (نسخة عرض) ---------------------------------------
+   كلمة السر بتتخزن مشفّرة (hash) على المتصفح. لما ننشر الموقع، الدخول
+   الحقيقي لازم يبقى على السيرفر.
+   ------------------------------------------------------------------------ */
+function hash(str) {
+  // cyrb53 — كفاية لنسخة العرض
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+const Owner = {
+  get pass() { return localStorage.getItem(AUTH); },
+  set pass(v) { localStorage.setItem(AUTH, v); },
+  get session() { return sessionStorage.getItem(AUTH + ".s") === "1"; },
+  set session(v) { v ? sessionStorage.setItem(AUTH + ".s", "1") : sessionStorage.removeItem(AUTH + ".s"); },
+  check(p) { return this.pass === hash(p + "::carmen"); }
+};
+</script>
+<script>
+/* =========================== HOME =========================== */
+function viewHome() {
+  const cars = CONFIG.cars.map((c, i) => `
+    <article class="car rv">
+      <a class="car-media" href="#/book?car=${encodeURIComponent(c.id)}" aria-label="اطلب ${esc(c.name)}">
+        ${c.photo
+          ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">`
+          : `<div class="car-ph">${carSvg(c.shape ?? i)}<span>الصور قريبًا</span></div>`}
+      </a>
+      <div class="car-body">
+        <h3 class="car-name">${esc(c.name)}</h3>
+        <p class="car-tag">${esc(c.tag || "")}</p>
+        <div class="car-foot">
+          <span class="car-price">${c.price ? esc(c.price) : ""}</span>
+          <a class="car-go" href="#/book?car=${encodeURIComponent(c.id)}">اطلب <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  const contact = [
+    CONFIG.phone ? `<div class="contact-row"><span>تليفون</span><a href="tel:${esc(CONFIG.phone)}" dir="ltr"><b>${esc(CONFIG.phone)}</b></a></div>` : "",
+    CONFIG.whatsapp ? `<div class="contact-row"><span>واتساب</span><a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" dir="ltr"><b>${esc(CONFIG.whatsapp)}</b></a></div>` : "",
+    CONFIG.address ? `<div class="contact-row"><span>العنوان</span><b>${esc(CONFIG.address)}</b></div>` : "",
+    CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : ""
+  ].filter(Boolean).join("");
+
+  return `
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-in">
+      <div class="hero-mark" aria-hidden="true"></div>
+      <span class="eyebrow">مكتب عربيات زفاف</span>
+      <h1 class="wordmark">${esc(CONFIG.brandLatin)}<span class="wordmark-ar">${esc(CONFIG.brandArabic)}</span></h1>
+      <p class="hero-sub">عربيات زفة فخمة للعروسين والضيوف. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز بنفسه.</p>
+      <div class="hero-acts">
+        <a class="btn btn-gold" href="#/book">اختار عربيتك</a>
+        <a class="btn btn-ghost" href="#cars">شوف العربيات</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>من غير دفع أونلاين</span><span>تأكيد بالتليفون</span><span>عربيات متجهزة</span>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+
+  <section class="sec" id="cars">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">العربيات</div>
+        <h2 class="sec-title">اختار العربية اللي هتزفّك</h2>
+        <p class="sec-sub">كل عربية بتتجهز وبتتنضف وبتتزين قبل ميعادك. اضغط على العربية وشوف تفاصيلها وابعت طلبك في دقيقة.</p>
+      </div>
+      <div class="cars">${cars}</div>
+
+      <div class="film rv">
+        ${CONFIG.video
+          ? `<video src="${esc(CONFIG.video)}" controls playsinline preload="metadata"></video>`
+          : `<div class="film-ph"><div class="mono">${esc(CONFIG.brandLatin)}</div><small>فيديو العربيات قريبًا</small></div>`}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-ivory" id="how">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">إزاي بنشتغل</div>
+        <h2 class="sec-title">أربع خطوات والعربية عندك</h2>
+      </div>
+      <div class="steps rv">
+        <div class="step"><div class="step-n">01</div><div><h3>اختار العربية واليوم</h3><p>شوف العربيات، حدد التاريخ والساعة اللي يناسبوك.</p></div></div>
+        <div class="step"><div class="step-n">02</div><div><h3>ابعت طلبك</h3><p>اكتب مكان الاستلام ورقمك، والطلب يوصل للمكتب على طول.</p></div></div>
+        <div class="step"><div class="step-n">03</div><div><h3>المكتب بيكلمك</h3><p>بنكلمك نتأكد من التفاصيل والسعر، وبعدها الحجز يبقى مؤكد.</p></div></div>
+        <div class="step"><div class="step-n">04</div><div><h3>يوم الفرح</h3><p>العربية توصلك في الميعاد، متزينة وجاهزة للزفة.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="office">
+    <div class="wrap about">
+      <div class="rv">
+        <div class="kicker">المكتب</div>
+        <h2 class="sec-title">كارمن · عربيات زفاف</h2>
+        <p class="quote">اليوم ده مش بيتكرر، والعربية جزء من الصور اللي هتفضل معاكوا العمر كله.</p>
+        <p>المكتب بيديره ${esc(CONFIG.ownerName)}، وبنشتغل على إن كل تفصيلة تبقى مظبوطة: العربية نضيفة، السواق في الميعاد، والزينة على مزاج العروسة.</p>
+        <p>مفيش دفع أونلاين. تبعت طلبك، إحنا نكلمك، ونتفق على كل حاجة بالتليفون.</p>
+      </div>
+      <div class="contact-card rv">
+        ${contact || `<p class="pending">أرقام المكتب والعنوان هيتضافوا قبل نشر الموقع.</p>`}
+        <a class="btn btn-gold" href="#/book" style="width:100%;margin-block-start:18px">ابعت طلب حجز</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* =========================== BOOKING =========================== */
+let book = null;
+
+function viewBook(params) {
+  const pre = params.get("car") || "";
+  const d = params.get("date") || "";
+  const preDate = /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= todayISO() ? d : "";
+  book = { carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
+  return `
+  <section class="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">طلب حجز</div>
+        <h1 class="sec-title">احجز عربية زفاف</h1>
+        <p class="sec-sub">املا البيانات وابعت الطلب. المكتب هيكلمك على نفس الرقم يأكد الحجز والسعر. مفيش دفع على الموقع.</p>
+      </div>
+
+      <div class="book-grid">
+        <form class="panel" id="book-form" novalidate>
+          <h2 class="panel-title">تفاصيل الطلب</h2>
+          <p class="panel-note">العلامة <b style="color:var(--gold)">*</b> معناها مطلوب.</p>
+
+          <div class="field" id="f-car">
+            <label>العربية <b>*</b></label>
+            <div class="pick" id="car-pick" role="group" aria-label="اختار العربية">
+              ${CONFIG.cars.map(c => `
+                <button type="button" class="pick-opt" data-car="${esc(c.id)}" aria-pressed="${c.id === book.carId}">
+                  <span class="dot"></span>
+                  <span><span class="t">${esc(c.name)}</span><span class="s">${esc(c.tag || "")}</span></span>
+                </button>`).join("")}
+            </div>
+            <div class="err">اختار العربية الأول</div>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="f-date">
+              <label for="date">تاريخ الفرح <b>*</b></label>
+              <input class="inp" id="date" type="date" min="${todayISO()}" inputmode="numeric" value="${esc(preDate)}">
+              <div class="hint" id="h-date"></div>
+              <div class="err">اختار تاريخ بعد النهارده</div>
+            </div>
+            <div class="field" id="f-time">
+              <label for="time">ساعة الاستلام <b>*</b></label>
+              <input class="inp" id="time" type="time" step="900">
+              <div class="hint" id="h-time"></div>
+              <div class="err">حدد الساعة</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-place">
+            <label for="place">مكان الاستلام <b>*</b></label>
+            <input class="inp" id="place" type="text" placeholder="مثال: العجمي، شارع البيطاش، أو اسم القاعة" autocomplete="street-address">
+            <div class="err">اكتب مكان الاستلام</div>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="f-name">
+              <label for="name">اسمك <b>*</b></label>
+              <input class="inp" id="name" type="text" placeholder="اسم العريس أو العروسة" autocomplete="name">
+              <div class="err">اكتب اسمك</div>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">رقم الموبايل <b>*</b></label>
+              <input class="inp" id="phone" type="tel" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:end">
+              <div class="err">رقم مصري مظبوط (١١ رقم)</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-note">
+            <label for="note">حاجة تحب تقولها للمكتب؟</label>
+            <textarea class="inp" id="note" placeholder="زينة معينة، لون، عدد عربيات، أو أي تفصيلة"></textarea>
+          </div>
+
+          <button class="btn btn-gold" type="submit" style="width:100%">ابعت الطلب للمكتب</button>
+        </form>
+
+        <aside class="panel summary" aria-label="ملخص الطلب">
+          <h2 class="panel-title">ملخص الطلب</h2>
+          <p class="panel-note">بيتحدّث وانت بتكتب.</p>
+          <div class="sum-row"><span>العربية</span><b id="s-car">·</b></div>
+          <div class="sum-row"><span>التاريخ</span><b id="s-date">·</b></div>
+          <div class="sum-row"><span>الساعة</span><b id="s-time">·</b></div>
+          <div class="sum-row"><span>المكان</span><b id="s-place">·</b></div>
+          <div class="sum-total"><span>الدفع</span><span>بعد التأكيد بالتليفون</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function bindBook() {
+  const form = $("#book-form");
+  if (!form) return;
+  const pick = $("#car-pick");
+  const upd = () => {
+    const car = CONFIG.cars.find(c => c.id === book.carId);
+    $("#s-car").textContent = car ? car.name : "·";
+    $("#s-date").textContent = book.date ? fmtDate(book.date) : "·";
+    $("#s-time").textContent = book.time ? fmtTime(book.time) : "·";
+    $("#s-place").textContent = book.place ? book.place : "·";
+    $("#h-date").textContent = book.date ? fmtDate(book.date) : "";
+    $("#h-time").textContent = book.time ? fmtTime(book.time) : "";
+  };
+  upd();
+  pick.addEventListener("click", e => {
+    const b = e.target.closest("[data-car]");
+    if (!b) return;
+    book.carId = b.dataset.car;
+    pick.querySelectorAll("[data-car]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.car === book.carId)));
+    $("#f-car").classList.remove("bad");
+    upd();
+  });
+  const bind = (id, key, after) => {
+    const inp = $("#" + id);
+    inp.addEventListener("input", () => {
+      book[key] = inp.value;
+      if (after) after();
+      $("#f-" + id.replace("date", "date")).classList.remove("bad");
+      upd();
+    });
+  };
+  bind("date", "date"); bind("time", "time"); bind("place", "place");
+  bind("name", "name"); bind("phone", "phone"); bind("note", "note");
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    let bad = null;
+    const mark = (id, isBad) => { const f = $("#f-" + id); if (f) f.classList.toggle("bad", isBad); if (isBad && !bad) bad = f; };
+    mark("car", !book.carId);
+    mark("date", !book.date || book.date < todayISO());
+    mark("time", !book.time);
+    mark("place", book.place.trim().length < 3);
+    mark("name", book.name.trim().length < 2);
+    mark("phone", !validPhone(book.phone));
+    if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); const i = bad.querySelector("input,textarea"); if (i) i.focus({ preventScroll: true }); return; }
+
+    const car = CONFIG.cars.find(c => c.id === book.carId) || { name: "" };
+    const all = await Store.list();
+    const req = {
+      id: "CR-" + String(1000 + all.length + 1),
+      carId: book.carId,
+      carName: car.name,
+      date: book.date,
+      time: book.time,
+      place: book.place.trim(),
+      name: book.name.trim(),
+      phone: normPhone(book.phone),
+      note: book.note.trim(),
+      status: "new",
+      createdAt: new Date().toISOString()
+    };
+    await Store.add(req);
+    render(viewDone(req));
+  });
+}
+
+function viewDone(req) {
+  return `
+  <section class="book">
+    <div class="wrap">
+      <div class="done">
+        <div class="done-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.5" stroke="#c9a96a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2>طلبك وصل للمكتب</h2>
+        <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز والسعر. لو محتاج تعدل حاجة، قوله في التليفون.</p>
+        <div class="code">${esc(req.id)}</div>
+        <div class="sum-row" style="text-align:start;border-block-end:0"><span>${esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-block-start:26px">
+          <a class="btn btn-ghost" href="#/">الرئيسية</a>
+          <a class="btn btn-gold" href="#/book">طلب تاني</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+</script>
+<script>
+/* =========================== OWNER =========================== */
+let filter = "all";
+
+function viewAuth() {
+  const first = !Owner.pass;
+  return `
+  <section class="owner">
+    <div class="wrap">
+      <div class="auth panel">
+        <div class="kicker">لوحة المكتب</div>
+        <h1 class="panel-title">${first ? "أول دخول: اعمل كلمة سر" : "دخول المكتب"}</h1>
+        <p class="panel-note">${first ? "كلمة السر دي بتخصك انت لوحدك، وهي اللي بتفتح بيها الطلبات." : "ادخل كلمة السر عشان تشوف الطلبات."}</p>
+        <form id="auth-form" novalidate>
+          <div class="field" id="f-pass">
+            <label for="pass">كلمة السر <b>*</b></label>
+            <input class="inp" id="pass" type="password" autocomplete="${first ? "new-password" : "current-password"}" placeholder="••••••">
+            <div class="err">${first ? "٦ حروف على الأقل" : "كلمة السر غلط"}</div>
+          </div>
+          ${first ? `<div class="field" id="f-pass2"><label for="pass2">تأكيد كلمة السر <b>*</b></label>
+            <input class="inp" id="pass2" type="password" autocomplete="new-password" placeholder="••••••">
+            <div class="err">مش مطابقة</div></div>` : ""}
+          <button class="btn btn-gold" type="submit" style="width:100%">${first ? "احفظ وادخل" : "دخول"}</button>
+        </form>
+        <div class="preview-note">نسخة تجريبية: كلمة السر والطلبات محفوظين على المتصفح ده بس. لما الموقع ينشر، الدخول هيبقى على السيرفر والطلبات توصل من أي موبايل.</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function bindAuth() {
+  const form = $("#auth-form");
+  if (!form) return;
+  const first = !Owner.pass;
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const p = $("#pass").value;
+    if (first) {
+      const p2 = $("#pass2").value;
+      const okLen = p.length >= 6, okSame = p === p2;
+      $("#f-pass").classList.toggle("bad", !okLen);
+      $("#f-pass2").classList.toggle("bad", !okSame);
+      if (!okLen || !okSame) return;
+      Owner.pass = hash(p + "::carmen");
+      Owner.session = true;
+      render(viewDash()); loadReqs();
+      toast("تمام، لوحة الطلبات جاهزة");
+    } else {
+      if (!Owner.check(p)) { $("#f-pass").classList.add("bad"); $("#pass").select(); return; }
+      Owner.session = true;
+      render(viewDash()); loadReqs();
+    }
+  });
+}
+
+function viewDash() {
+  return `
+  <section class="owner">
+    <div class="wrap">
+      <div class="owner-head">
+        <div>
+          <div class="kicker">لوحة المكتب</div>
+          <h1 class="sec-title" style="font-size:clamp(26px,6vw,36px)">طلبات الزفاف</h1>
+        </div>
+        <button class="mini plain" id="logout">خروج</button>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat"><b id="st-new">·</b><span>جديد</span></div>
+        <div class="stat"><b id="st-conf">·</b><span>متأكد</span></div>
+        <div class="stat"><b id="st-all">·</b><span>كل الطلبات</span></div>
+      </div>
+      <div class="chips" role="group" aria-label="فلترة الطلبات">
+        <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-f="new" aria-pressed="false">جديد</button>
+        <button class="chip" data-f="confirmed" aria-pressed="false">متأكد</button>
+        <button class="chip" data-f="cancelled" aria-pressed="false">ملغي</button>
+      </div>
+      <div class="reqs" id="reqs" aria-live="polite"></div>
+      <div class="preview-note">نسخة تجريبية: الطلبات اللي بتوصل هنا اللي اتبعتت من المتصفح ده. بعد النشر، أي طلب من أي موبايل هيوصل هنا على طول.</div>
+    </div>
+  </section>`;
+}
+
+function reqCard(r) {
+  const badge = { new: ["new", "جديد"], confirmed: ["confirmed", "متأكد"], cancelled: ["cancelled", "ملغي"] }[r.status] || ["new", "جديد"];
+  return `
+  <article class="req ${r.status === "new" ? "new" : ""}" data-id="${esc(r.id)}">
+    <div class="req-top">
+      <div>
+        <div class="req-name">${esc(r.name)}</div>
+        <div class="req-sub"><span dir="ltr">${esc(r.phone)}</span> · ${esc(r.id)} · ${ago(r.createdAt)}</div>
+      </div>
+      <span class="badge ${badge[0]}">${badge[1]}</span>
+    </div>
+    <div class="req-grid">
+      <div><span>العربية</span>${esc(r.carName)}</div>
+      <div><span>التاريخ</span>${fmtDate(r.date)}</div>
+      <div><span>الساعة</span>${fmtTime(r.time)}</div>
+      <div><span>المكان</span>${esc(r.place)}</div>
+    </div>
+    ${r.note ? `<div style="font-size:12.5px;color:var(--muted);border-block-start:1px solid rgba(201,169,106,.12);padding-block-start:10px">ملاحظة: ${esc(r.note)}</div>` : ""}
+    <div class="req-acts">
+      <a class="mini ok" href="tel:${esc(r.phone)}">اتصل بالعميل</a>
+      ${r.status !== "confirmed" ? `<button class="mini ok" data-act="confirmed">تأكيد الطلب</button>` : ""}
+      ${r.status !== "cancelled" ? `<button class="mini no" data-act="cancelled">إلغاء</button>` : ""}
+      ${r.status !== "new" ? `<button class="mini plain" data-act="new">رجّع جديد</button>` : ""}
+    </div>
+  </article>`;
+}
+
+async function loadReqs() {
+  const all = await Store.list();
+  const nNew = all.filter(r => r.status === "new").length;
+  const nConf = all.filter(r => r.status === "confirmed").length;
+  $("#st-new").textContent = nNew;
+  $("#st-conf").textContent = nConf;
+  $("#st-all").textContent = all.length;
+  const list = filter === "all" ? all : all.filter(r => r.status === filter);
+  $("#reqs").innerHTML = list.length
+    ? list.map(reqCard).join("")
+    : `<div class="empty"><div style="font-family:var(--serif);font-size:20px">مفيش طلبات ${filter === "all" ? "لسه" : "في القسم ده"}</div>
+       <p>${filter === "all" ? "أول ما حد يبعت طلب من الموقع، هيظهر هنا على طول." : "جرّب قسم تاني."}</p></div>`;
+}
+
+function bindDash() {
+  $("#logout").addEventListener("click", () => { Owner.session = false; location.hash = "#/"; });
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    filter = c.dataset.f;
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === filter)));
+    loadReqs();
+  }));
+  $("#reqs").addEventListener("click", async e => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const id = b.closest("[data-id]").dataset.id;
+    await Store.update(id, { status: b.dataset.act });
+    loadReqs();
+    toast(b.dataset.act === "confirmed" ? "تم تأكيد الطلب" : b.dataset.act === "cancelled" ? "تم إلغاء الطلب" : "رجع جديد");
+  });
+  loadReqs();
+}
+
+/* =========================== ROUTER =========================== */
+const view = () => $("#view");
+let observer;
+function reveal() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); observer.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  document.querySelectorAll(".rv").forEach(n => observer.observe(n));
+}
+
+function render(html) {
+  view().innerHTML = html;
+  reveal();
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function route() {
+  const h = location.hash || "#/";
+  if (!h.startsWith("#/")) {
+    // anchor على الصفحة الرئيسية
+    if (!view().querySelector(".hero")) { render(viewHome()); }
+    const t = document.getElementById(h.slice(1));
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const [path, qs] = h.slice(1).split("?");
+  const params = new URLSearchParams(qs || "");
+  if (path === "/book") { render(viewBook(params)); bindBook(); return; }
+  if (path === "/owner") {
+    if (Owner.session) { render(viewDash()); bindDash(); }
+    else { render(viewAuth()); bindAuth(); }
+    return;
+  }
+  render(viewHome());
+}
+
+/* ---------- boot ---------- */
+function boot() {
+  $("#year").textContent = new Date().getFullYear();
+  $("#foot-links").innerHTML = `<a href="#/owner">دخول المكتب</a>`;
+  const head = $("#head");
+  const onScroll = () => head.classList.toggle("solid", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  window.addEventListener("hashchange", route);
+  route();
+}
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
