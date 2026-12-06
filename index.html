@@ -559,6 +559,9 @@ const CONFIG = {
     { id: "cclass", name: "مرسيدس C-Class", tag: "سيدان", cat: "سيدان", photos: ["cclass-1", "cclass-2"], shape: 0 },
     { id: "c300", name: "كرايسلر 300 (وش جوست)", tag: "سيدان · وش رولز", cat: "سيدان", photos: ["c300-1", "c300-2", "c300-3", "c300-4", "c300-5"], shape: 4 },
     { id: "troc", name: "فولكس فاجن T-Roc كابريوليه", tag: "كابريوليه", cat: "كابريوليه", photos: ["troc-1", "troc-4", "troc-5", "troc-6", "troc-2", "troc-3"], shape: 0 },
+    { id: "scirocco-k", name: "فولكس فاجن سكوروكو كابريوليه", tag: "كابريوليه · أبيض", cat: "كابريوليه", photos: ["scirocco-k-1", "scirocco-k-2"], shape: 0 },
+    { id: "scirocco-c", name: "فولكس فاجن سكوروكو كوبيه", tag: "كوبيه · أبيض", cat: "كوبيه", photos: ["scirocco-c-1", "scirocco-c-2"], shape: 1 },
+    { id: "charger", name: "دودج تشارجر", tag: "سيدان رياضي · أصفر", cat: "سيدان", photos: ["charger-1"], shape: 1 },
     { id: "hummer", name: "هامر H2", tag: "SUV", cat: "SUV", photos: ["hummer-1", "hummer-2"], shape: 0 },
     { id: "aclass-b", name: "مرسيدس A-Class أسود", tag: "سيدان · أسود", cat: "سيدان", photos: ["aclassb-1", "aclassb-3", "aclassb-2"], shape: 2 },
     { id: "aclass-w", name: "مرسيدس A-Class أبيض", tag: "سيدان", cat: "سيدان", photos: ["aclassw-1"], shape: 3 },
@@ -903,7 +906,7 @@ function viewBook(params) {
   const pre = params.get("car") || "";
   const d = params.get("date") || "";
   const preDate = /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= todayISO() ? d : "";
-  book = { mode: params.get("mode") === "mawkab" ? "mawkab" : "one", count: 0, slots: [], carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
+  book = { mode: params.get("mode") === "mawkab" ? "mawkab" : "one", count: 0, slots: [], carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", route: "", name: "", phone: "", note: "" };
   return `
   <section class="book">
     <div class="wrap">
@@ -982,6 +985,12 @@ function viewBook(params) {
             <div class="err">اكتب مكان الاستلام</div>
           </div>
 
+          <div class="field" id="f-route">
+            <label for="route">خط سير العربية <b>*</b></label>
+            <input class="inp" id="route" type="text" placeholder="من فين لفين: بيت العروسة، القاعة، وأي وقفة في النص" autocomplete="off" value="${esc(book.route || "")}">
+            <div class="err">اكتب خط السير</div>
+          </div>
+
           <div class="row2">
             <div class="field" id="f-name">
               <label for="name">اسمك <b>*</b></label>
@@ -1010,6 +1019,7 @@ function viewBook(params) {
           <div class="sum-row"><span>التاريخ</span><b id="s-date">·</b></div>
           <div class="sum-row"><span>الساعة</span><b id="s-time">·</b></div>
           <div class="sum-row"><span>المكان</span><b id="s-place">·</b></div>
+          <div class="sum-row"><span>خط السير</span><b id="s-route">·</b></div>
           <div class="sum-total"><span>الدفع</span><span>بعد التأكيد بالتليفون</span></div>
         </aside>
       </div>
@@ -1042,6 +1052,7 @@ function bindBook() {
     $("#s-date").textContent = book.date ? fmtDate(book.date) : "·";
     $("#s-time").textContent = book.time ? fmtTime(book.time) : "·";
     $("#s-place").textContent = book.place ? book.place : "·";
+    const sr = $("#s-route"); if (sr) sr.textContent = book.route ? book.route : "·";
     $("#h-date").textContent = book.date ? fmtDate(book.date) : "";
     const df = $("#date-face");
     if (df) { df.classList.toggle("has", !!book.date); const dv = df.querySelector(".dv"); if (dv) dv.textContent = book.date ? fmtDate(book.date) : ""; }
@@ -1066,7 +1077,7 @@ function bindBook() {
     });
   };
   bindMawkab(); updateSummary();
-  bind("date", "date"); bind("time", "time"); bind("place", "place");
+  bind("date", "date"); bind("time", "time"); bind("place", "place"); bind("route", "route");
   bind("name", "name"); bind("phone", "phone"); bind("note", "note");
 
   form.addEventListener("submit", async e => {
@@ -1082,6 +1093,7 @@ function bindBook() {
     mark("date", !book.date || book.date < todayISO());
     mark("time", !book.time);
     mark("place", book.place.trim().length < 3);
+    mark("route", book.route.trim().length < 3);
     mark("name", book.name.trim().length < 2);
     mark("phone", !validPhone(book.phone));
     if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); const i = bad.querySelector("input,textarea"); if (i) i.focus({ preventScroll: true }); return; }
@@ -1098,6 +1110,7 @@ function bindBook() {
       date: book.date,
       time: book.time,
       place: book.place.trim(),
+      route: book.route.trim(),
       name: book.name.trim(),
       phone: normPhone(book.phone),
       note: book.note.trim(),
@@ -1105,7 +1118,10 @@ function bindBook() {
       createdAt: new Date().toISOString()
     };
     await Store.add(req);
-    render(viewDone(req));
+    const waNum = CONFIG.whatsapp ? String(CONFIG.whatsapp).replace(/\D/g, "") : "";
+    const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText(req))}` : "";
+    render(viewDone(req, waHref));
+    if (waHref) window.open(waHref, "_blank", "noopener");
   });
 }
 
@@ -1120,6 +1136,7 @@ function waText(req) {
   if (req.date) lines.push(`التاريخ: ${fmtDate(req.date)}`);
   if (req.time) lines.push(`الميعاد: ${fmtTime(req.time)}`);
   if (req.place) lines.push(`مكان الاستلام: ${req.place}`);
+  if (req.route) lines.push(`خط السير: ${req.route}`);
   if (req.name) lines.push(`الاسم: ${req.name}`);
   if (req.phone) lines.push(`التليفون: ${req.phone}`);
   if (req.note) lines.push(`ملاحظة: ${req.note}`);
@@ -1127,7 +1144,7 @@ function waText(req) {
   return lines.join("\n");
 }
 
-function viewDone(req) {
+function viewDone(req, waHref) {
   return `
   <section class="book">
     <div class="wrap">
@@ -1138,6 +1155,7 @@ function viewDone(req) {
         <h2>طلبك وصل للمكتب</h2>
         <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز. لو محتاج تعدل حاجة، قوله في التليفون.</p>
         ${CONFIG.phone ? `<a class="done-tel" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span>لو محتاج تكلم المكتب</span><b dir="ltr">${esc(CONFIG.phone)}</b></a>` : ""}
+        ${waHref ? `<a class="btn btn-gold" style="margin-block:14px" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">ابعت الطلب على واتساب</a>` : ""}
         <div class="code">${esc(req.id)}</div>
         <div class="sum-row" style="text-align:start;border-block-end:0"><span>${req.type === "mawkab" ? `موكب · ${toAr(req.count)} عربيات` : esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
         ${req.type === "mawkab" && (req.cars || []).length ? `<div class="done-cars">${req.cars.map((n, i) => `<div class="done-car"><span>${esc(slotLabel(i))}</span><b>${esc(n)}</b></div>`).join("")}</div>` : ""}
