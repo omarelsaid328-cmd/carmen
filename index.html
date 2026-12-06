@@ -1048,7 +1048,9 @@ function bindBook() {
   const pick = $("#car-pick");
   const upd = () => {
     const car = CONFIG.cars.find(c => c.id === book.carId);
-    $("#s-car").textContent = car ? car.name : "·";
+    $("#s-car").textContent = book.mode === "mawkab"
+      ? (book.count ? `موكب · ${toAr(book.count)} عربيات` : "·")
+      : (car ? car.name : "·");
     $("#s-date").textContent = book.date ? fmtDate(book.date) : "·";
     $("#s-time").textContent = book.time ? fmtTime(book.time) : "·";
     $("#s-place").textContent = book.place ? book.place : "·";
@@ -1329,8 +1331,10 @@ function reveal() {
 function render(html) {
   const lb = $("#lb");
   if (lb) lb.hidden = true;
+  stopAdvance();
   view().innerHTML = html;
   reveal();
+  startAdvance();
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
@@ -1409,6 +1413,46 @@ function bindCar(id) {
     if (e.key === "ArrowLeft") show(cur + 1);
     if (e.key === "ArrowRight") show(cur - 1);
   });
+}
+
+/* ---------- auto photo advance (كل ٣-٤ ثواني، وبيقف أول ما المستخدم يلمس) ---------- */
+const REDUCE = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+let advTimer = null;
+function stopAdvance() { if (advTimer) { clearInterval(advTimer); advTimer = null; } }
+function startAdvance() {
+  stopAdvance();
+  if (REDUCE && REDUCE.matches) return;
+  const items = [];
+  document.querySelectorAll("#cars .car").forEach(card => {
+    const im = card.querySelector(".car-hero");
+    if (!im) return;
+    const list = [...card.querySelectorAll(".th3")].map(b => b.dataset.src).filter(Boolean);
+    if (list.length < 1) return;
+    items.push({ im, list: [im.getAttribute("src")].concat(list), i: 0, on: false, stopped: false });
+  });
+  const big = document.querySelector(".cd-media img");
+  if (big) {
+    const list = [...document.querySelectorAll(".cd-th img")].map(i => i.getAttribute("src")).filter(Boolean);
+    if (list.length > 1) items.push({ im: big, list, i: 0, on: true, stopped: false });
+  }
+  if (!items.length) return;
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const it = items.find(x => x.im === e.target);
+      if (it) it.on = e.isIntersecting;
+    }), { threshold: 0.45 });
+    items.forEach(x => io.observe(x.im));
+  } else { items.forEach(x => x.on = true); }
+  const halt = () => { items.forEach(x => x.stopped = true); stopAdvance(); };
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach(ev =>
+    document.addEventListener(ev, halt, { passive: true, once: true }));
+  advTimer = setInterval(() => {
+    items.forEach(x => {
+      if (!x.on || x.stopped) return;
+      x.i = (x.i + 1) % x.list.length;
+      x.im.src = x.list[x.i];
+    });
+  }, 3600);
 }
 
 function route() {
