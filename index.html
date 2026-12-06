@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الجواهري كار · عربيات زفاف</title>
-<meta name="description" content="مكتب الجواهري كار (El-Gawhary Car) لعربيات الزفاف · عربيات فخمة للزفة، طلب أونلاين من غير دفع، والمكتب بيكلمك ويأكد الحجز.">
+<meta name="description" content="الجواهري هيميّزك · مكتب الجواهري كار (El-Gawhary Car) لعربيات الزفاف. عربيات فخمة للزفة، طلب أونلاين من غير دفع، والمكتب بيكلمك ويأكد الحجز.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23c9a96a' text-anchor='middle' font-weight='700'%3E%D8%AC%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="الجواهري كار · عربيات زفاف">
-<meta property="og:description" content="عربيات زفة فخمة. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز.">
+<meta property="og:description" content="الجواهري هيميّزك · عربيات زفة فخمة. اختار عربيتك ويومك، ابعت طلبك، والمكتب بيكلمك ويأكد الحجز.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,13 @@ h1,h2,h3,h4,p{margin:0}
 }
 .head.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(14px) saturate(120%);border-block-end-color:var(--line)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.brand-txt{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand-tag{
+  font-style:normal;font-family:var(--serif);font-size:12px;line-height:1.2;
+  color:var(--gold);letter-spacing:.02em;white-space:nowrap;opacity:.92;
+}
+@media(max-width:600px){.brand-tag{font-size:11px}}
 .brand b{
   font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:0;
   color:var(--ivory);text-transform:none;line-height:1.15;white-space:nowrap;
@@ -164,7 +170,7 @@ h1,h2,h3,h4,p{margin:0}
   overflow:hidden;transition:border-color .45s,transform .45s,box-shadow .45s;
 }
 .car:hover{border-color:rgba(201,169,106,.5);transform:translateY(-3px);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
-.car-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:
+.car-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:
   radial-gradient(120% 90% at 50% 20%,#1d1c1f 0%,#101011 60%,#0a0a0b 100%)}
 .car-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .car:hover .car-media img{transform:scale(1.05)}
@@ -195,11 +201,12 @@ h1,h2,h3,h4,p{margin:0}
 .cat[aria-pressed="true"]{color:#0b0b0c;background:var(--gold);border-color:var(--gold)}
 .car-top{position:relative}
 .car-thumbs{
-  position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:6px;
-  padding:5px;background:rgba(8,8,9,.5);backdrop-filter:blur(6px);border:1px solid rgba(201,169,106,.18)
+  position:absolute;inset-block-end:0;inset-inline:0;display:flex;gap:6px;justify-content:flex-start;
+  padding:16px 10px 10px;
+  background:linear-gradient(180deg,rgba(8,8,9,0) 0%,rgba(8,8,9,.72) 46%,rgba(8,8,9,.92) 100%)
 }
 .car-thumbs .th3{
-  width:46px;height:46px;padding:0;border:1px solid rgba(255,255,255,.14);background:#0a0a0b;
+  width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.16);background:#0a0a0b;
   overflow:hidden;cursor:pointer;opacity:.78;transition:opacity .3s,border-color .3s
 }
 .car-thumbs .th3 img{width:100%;height:100%;object-fit:cover;display:block}
@@ -243,6 +250,8 @@ h1,h2,h3,h4,p{margin:0}
 .contact-card{border:1px solid var(--line);padding:26px 22px;background:linear-gradient(180deg,rgba(201,169,106,.05),transparent)}
 .contact-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:13px;border-block-end:1px solid rgba(201,169,106,.12);font-size:14px}
 .contact-row:last-of-type{border-block-end:0}
+.contact-head{font-size:12px;letter-spacing:.02em;color:var(--gold);opacity:.9;margin-block-end:2px}
+.contact-offer{font-size:12.5px;line-height:1.75;color:var(--ivory);opacity:.86;margin-block-end:10px}
 .contact-row span{color:var(--muted-2);font-size:12.5px}
 .contact-row b{font-weight:400;color:var(--ivory)}
 .pending{color:var(--muted-2);font-size:12.5px;font-weight:300}
@@ -251,8 +260,11 @@ h1,h2,h3,h4,p{margin:0}
 .foot{border-block-start:1px solid var(--line);padding-block:34px;background:#08080a}
 .foot-in{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:12px;color:var(--muted-2)}
 .foot b{font-family:var(--serif);font-size:21px;letter-spacing:0;color:var(--ivory);font-weight:400}
+.foot-tag{font-family:var(--serif);font-size:13px;color:var(--gold);opacity:.9;margin-block-start:-6px}
 .foot a{color:var(--muted)}
-.foot-social{display:flex;gap:14px}
+.foot-social{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.foot-head{font-size:12px;letter-spacing:.02em;color:var(--gold);opacity:.85}
+.foot-offer{font-size:12.5px;line-height:1.7;color:var(--ivory);opacity:.8;max-width:340px;margin-block-end:2px}
 .fb-link{
   display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);
   border:1px solid rgba(201,169,106,.32);padding:8px 14px;transition:border-color .3s,color .3s,background .3s
@@ -312,6 +324,10 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 .done-tel{display:inline-flex;align-items:center;gap:9px;margin-block-start:18px;font-size:13px;color:var(--gold);border:1px solid rgba(201,169,106,.32);padding:9px 16px;transition:border-color .3s,color .3s,background .3s}
 .done-tel b{font-weight:400;color:var(--ivory);letter-spacing:.04em}
 .done-tel:hover{border-color:var(--gold);background:rgba(201,169,106,.1)}
+.done-wa{margin-block-start:22px}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:340px}
+.wa-btn .fb-ico{width:15px;height:15px}
+.wa-note{font-size:11.5px;color:var(--muted-2);margin-block-start:10px;line-height:1.7}
 .code{
   display:inline-block;margin-block:22px;padding:9px 20px;border:1px dashed var(--gold-dim);
   font-family:var(--latin);font-size:19px;letter-spacing:.16em;color:var(--gold-2);direction:ltr
@@ -384,7 +400,8 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 <header class="head" id="head">
   <div class="wrap head-in">
     <a class="brand" href="#/" aria-label="الجواهري كار، الصفحة الرئيسية">
-      <b>الجواهري كار</b><i>El-Gawhary Car</i>
+      <span class="brand-txt"><b>الجواهري كار</b><i>El-Gawhary Car</i></span>
+      <em class="brand-tag">الجواهري هيميّزك</em>
     </a>
     <nav class="nav" aria-label="روابط الموقع">
       <a href="#cars">العربيات</a>
@@ -400,7 +417,10 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 <footer class="foot">
   <div class="wrap foot-in">
     <b>الجواهري كار</b>
+    <div class="foot-tag">الجواهري هيميّزك</div>
     <div>مكتب عادل الجوهري لعربيات الزفاف</div>
+    <div class="foot-head">اسأل عننا، اتفرج على شغلنا، واسأل عن العروض</div>
+    <div class="foot-offer">أو ابعتلنا اسكرين إنك عملت فولو عشان تاخد العرض أو تستفيد من الخصومات</div>
     <div class="foot-social" id="foot-social"></div>
     <div class="foot-links" id="foot-links"></div>
     <div style="opacity:.6">© <span id="year"></span> الجواهري كار · كل الحقوق محفوظة</div>
@@ -423,6 +443,8 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 <script src="assets/data-11.js"></script>
 <script src="assets/data-12.js"></script>
 <script src="assets/data-13.js"></script>
+<script src="assets/data-14.js"></script>
+<script src="assets/data-15.js"></script>
 
 <script>
 /* =======================================================================
@@ -438,10 +460,11 @@ const CONFIG = {
   ownerName: "عادل الجوهري",
   phone: "01029700778",          // رقم المكتب زي ما بيظهر في الموقع
   phoneTel: "+201029700778",     // نفس الرقم بصيغة دولية عشان زرار الاتصال
-  whatsapp: "",       // TODO: واتساب المكتب (لو مختلف)
+  whatsapp: "201029700778",     // نفس رقم المكتب على واتساب (بصيغة دولية من غير +)
   address: "",        // TODO: عنوان المكتب
   hours: "",          // TODO: مواعيد الشغل
   facebook: "https://www.facebook.com/off.dola/",
+  tiktok: "https://www.tiktok.com/@of.carmen",
   video: "",          // TODO: فيديو العربيات
   // قائمة العربيات. عدّل الاسم أو الوصف من هنا بس، وكل حاجة في الموقع هتتغير معاها.
   // أول صورة في كل عربية هي الرئيسية، والباقي بيظهر كمعرض صغير تحتها.
@@ -449,19 +472,19 @@ const CONFIG = {
     { id: "ghost-r", name: "رولز رويس جوست أحمر", tag: "أحمر · فئة فخمة", cat: "فخمة", photos: ["rghost-1", "rghost-2", "rghost-4", "rghost-3"], shape: 0 },
     { id: "maybach", name: "مرسيدس مايباخ", tag: "فئة فخمة", cat: "فخمة", photos: ["maybach-1", "maybach-3", "maybach-2"], shape: 2 },
     { id: "limo", name: "كرايسلر 300 ليموزين", tag: "ليموزين طويلة", cat: "ليموزين", photos: ["limo-2", "limo-1", "limo-3", "limo-4"], shape: 3 },
-    { id: "troc", name: "فولكس فاجن T-Roc كابريوليه", tag: "كابريوليه", cat: "كابريوليه", photos: ["troc-1", "troc-4", "troc-5", "troc-6", "troc-2", "troc-3"], shape: 0 },
-    { id: "c300", name: "كرايسلر 300 (وش جوست)", tag: "سيدان · وش رولز", cat: "سيدان", photos: ["c300-1", "c300-2", "c300-3", "c300-4", "c300-5"], shape: 4 },
-    { id: "eclass", name: "مرسيدس E-Class", tag: "سيدان · أسود", cat: "سيدان", photos: ["eclass-1"], shape: 2 },
     { id: "x6", name: "بي إم دبليو X6", tag: "SUV", cat: "SUV", photos: ["x6-5", "x6-1", "x6-4", "x6-3", "x6-2"], shape: 0 },
-    { id: "cclass", name: "مرسيدس C-Class", tag: "سيدان", cat: "سيدان", photos: ["cclass-1", "cclass-2"], shape: 0 },
+    { id: "eclass", name: "مرسيدس E-Class", tag: "سيدان · أسود", cat: "سيدان", photos: ["eclass-1"], shape: 2 },
+    { id: "troc", name: "فولكس فاجن T-Roc كابريوليه", tag: "كابريوليه", cat: "كابريوليه", photos: ["troc-1", "troc-4", "troc-5", "troc-6", "troc-2", "troc-3"], shape: 0 },
     { id: "m3", name: "بي إم دبليو M3", tag: "سيدان رياضي", cat: "سيدان", photos: ["m3-1", "m3-3", "m3-2", "m3-4"], shape: 1 },
+    { id: "c300", name: "كرايسلر 300 (وش جوست)", tag: "سيدان · وش رولز", cat: "سيدان", photos: ["c300-1", "c300-2", "c300-3", "c300-4", "c300-5"], shape: 4 },
+    { id: "cclass", name: "مرسيدس C-Class", tag: "سيدان", cat: "سيدان", photos: ["cclass-1", "cclass-2"], shape: 0 },
+    { id: "hummer", name: "هامر H2", tag: "SUV", cat: "SUV", photos: ["hummer-1", "hummer-2"], shape: 0 },
     { id: "aclass-b", name: "مرسيدس A-Class أسود", tag: "سيدان · أسود", cat: "سيدان", photos: ["aclassb-1", "aclassb-3", "aclassb-2"], shape: 2 },
-    { id: "aclass-w", name: "مرسيدس A-Class أبيض", tag: "سيدان", cat: "سيدان", photos: ["aclassw-1"], shape: 3 },
-    { id: "elantra", name: "هيونداي إلنترا", tag: "سيدان", cat: "سيدان", photos: ["elantra-1", "elantra-2", "elantra-4", "elantra-5", "elantra-3"], shape: 0 },
-    { id: "citroen", name: "سيتروين C5 إيركروس", tag: "SUV", cat: "SUV", photos: ["citroen-1", "citroen-2", "citroen-4"], shape: 1 },
     { id: "evoque", name: "رينج روفر إيفوك", tag: "SUV", cat: "SUV", photos: ["evoque-1"], shape: 2 },
+    { id: "citroen", name: "سيتروين C5 إيركروس", tag: "SUV", cat: "SUV", photos: ["citroen-1", "citroen-2", "citroen-4"], shape: 1 },
     { id: "tucson", name: "هيونداي توسان", tag: "SUV", cat: "SUV", photos: ["tucson-1", "tucson-4", "tucson-2", "tucson-3"], shape: 3 },
-    { id: "hummer", name: "هامر H2", tag: "SUV", cat: "SUV", photos: ["hummer-1", "hummer-2"], shape: 0 }
+    { id: "aclass-w", name: "مرسيدس A-Class أبيض", tag: "سيدان", cat: "سيدان", photos: ["aclassw-1"], shape: 3 },
+    { id: "elantra", name: "هيونداي إلنترا", tag: "سيدان", cat: "سيدان", photos: ["elantra-1", "elantra-2", "elantra-4", "elantra-5", "elantra-3"], shape: 0 }
   ]
 };
 
@@ -498,6 +521,8 @@ const el = (tag, attrs = {}, html = "") => {
   if (html) n.innerHTML = html;
   return n;
 };
+const TTICON = `<svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></svg>`;
+const WAICON = `<svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.88 2.4 1 2.56c.12.17 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>`;
 const TELICON = `<svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></svg>`;
 const FBICON = `<svg class="fb-ico" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -621,12 +646,15 @@ function viewHome() {
       </div>
     </article>`;}).join("");
 
+  const socials = [
+    CONFIG.facebook ? `<div class="contact-row"><span>فيسبوك</span><a class="fb-inline" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<b>صفحتنا على فيسبوك</b></a></div>` : "",
+    CONFIG.tiktok ? `<div class="contact-row"><span>تيك توك</span><a class="fb-inline" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener noreferrer" aria-label="حساب ${esc(CONFIG.brandArabic)} على تيك توك، يفتح في تاب جديد">${TTICON}<b>حسابنا على تيك توك</b></a></div>` : ""
+  ].filter(Boolean).join("");
   const contact = [
     CONFIG.phone ? `<div class="contact-row"><span>تليفون</span><a class="fb-inline" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<b dir="ltr">${esc(CONFIG.phone)}</b></a></div>` : "",
-    CONFIG.whatsapp ? `<div class="contact-row"><span>واتساب</span><a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" dir="ltr"><b>${esc(CONFIG.whatsapp)}</b></a></div>` : "",
+    CONFIG.whatsapp ? `<div class="contact-row"><span>واتساب</span><a class="fb-inline" href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" target="_blank" rel="noopener noreferrer" aria-label="كلم المكتب على واتساب ${esc(CONFIG.phone)}">${WAICON}<b dir="ltr">${esc(CONFIG.phone)}</b></a></div>` : "",
     CONFIG.address ? `<div class="contact-row"><span>العنوان</span><b>${esc(CONFIG.address)}</b></div>` : "",
-    CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : "",
-    CONFIG.facebook ? `<div class="contact-row"><span>فيسبوك</span><a class="fb-inline" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer">${FBICON}<b>صفحتنا على فيسبوك</b></a></div>` : ""
+    CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : ""
   ].filter(Boolean).join("");
 
   return `
@@ -703,7 +731,9 @@ function viewHome() {
         <p>مفيش دفع أونلاين. تبعت طلبك، إحنا نكلمك، ونتفق على كل حاجة بالتليفون.</p>
       </div>
       <div class="contact-card rv">
-        ${contact || `<p class="pending">أرقام المكتب والعنوان هيتضافوا قبل نشر الموقع.</p>`}
+        ${socials ? `<div class="contact-head">اسأل عننا، اتفرج على شغلنا، واسأل عن العروض</div>
+        <div class="contact-offer">أو ابعتلنا اسكرين إنك عملت فولو عشان تاخد العرض أو تستفيد من الخصومات</div>${socials}` : ""}
+        ${contact || (socials ? "" : `<p class="pending">أرقام المكتب والعنوان هيتضافوا قبل نشر الموقع.</p>`)}
         <a class="btn btn-gold" href="#/book" style="width:100%;margin-block-start:18px">ابعت طلب حجز</a>
       </div>
     </div>
@@ -867,6 +897,19 @@ function bindBook() {
   });
 }
 
+function waText(req) {
+  const lines = [`طلب حجز جديد من موقع ${CONFIG.brandArabic}`];
+  if (req.carName) lines.push(`العربية: ${req.carName}`);
+  if (req.date) lines.push(`التاريخ: ${fmtDate(req.date)}`);
+  if (req.time) lines.push(`الميعاد: ${fmtTime(req.time)}`);
+  if (req.place) lines.push(`مكان الاستلام: ${req.place}`);
+  if (req.name) lines.push(`الاسم: ${req.name}`);
+  if (req.phone) lines.push(`التليفون: ${req.phone}`);
+  if (req.note) lines.push(`ملاحظة: ${req.note}`);
+  if (req.id) lines.push(`رقم الطلب: ${req.id}`);
+  return lines.join("\n");
+}
+
 function viewDone(req) {
   return `
   <section class="book">
@@ -880,6 +923,10 @@ function viewDone(req) {
         ${CONFIG.phone ? `<a class="done-tel" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span>لو محتاج تكلم المكتب</span><b dir="ltr">${esc(CONFIG.phone)}</b></a>` : ""}
         <div class="code">${esc(req.id)}</div>
         <div class="sum-row" style="text-align:start;border-block-end:0"><span>${esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
+        ${CONFIG.whatsapp ? `<div class="done-wa">
+          <a class="btn btn-gold wa-btn" href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}?text=${encodeURIComponent(waText(req))}" target="_blank" rel="noopener noreferrer" aria-label="ابعت تفاصيل طلبك على واتساب للمكتب، تفتح في تاب جديد">${WAICON}<span>ابعت التفاصيل على واتساب</span></a>
+          <p class="wa-note">هيفتح واتساب ورسالة فيها تفاصيل طلبك جاهزة، كل اللي عليك تبعت.</p>
+        </div>` : ""}
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-block-start:26px">
           <a class="btn btn-ghost" href="#/">الرئيسية</a>
           <a class="btn btn-gold" href="#/book">طلب تاني</a>
@@ -1073,11 +1120,17 @@ function boot() {
   $("#year").textContent = new Date().getFullYear();
   $("#foot-links").innerHTML = `<a href="#/owner">دخول المكتب</a>`;
   const soc = [];
+  if (CONFIG.facebook) {
+    soc.push(`<a class="fb-link" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<span>فيسبوك</span></a>`);
+  }
+  if (CONFIG.tiktok) {
+    soc.push(`<a class="fb-link" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener noreferrer" aria-label="حساب ${esc(CONFIG.brandArabic)} على تيك توك، يفتح في تاب جديد">${TTICON}<span>تيك توك</span></a>`);
+  }
   if (CONFIG.phone) {
     soc.push(`<a class="fb-link" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span dir="ltr">${esc(CONFIG.phone)}</span></a>`);
   }
-  if (CONFIG.facebook) {
-    soc.push(`<a class="fb-link" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<span>فيسبوك</span></a>`);
+  if (CONFIG.whatsapp) {
+    soc.push(`<a class="fb-link" href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" target="_blank" rel="noopener noreferrer" aria-label="كلم المكتب على واتساب ${esc(CONFIG.phone)}">${WAICON}<span>واتساب</span></a>`);
   }
   $("#foot-social").innerHTML = soc.join("");
   const head = $("#head");
