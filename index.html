@@ -94,6 +94,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding-block:120px 80px}
+@media(max-width:700px){.hero{min-height:auto;padding-block:92px 84px}}
 .hero-glow{
   position:absolute;inset-inline:50%;inset-block-start:-30%;width:min(1100px,150vw);aspect-ratio:1;
   translate:-50% 0;background:radial-gradient(circle,rgba(201,169,106,.16),rgba(201,169,106,.05) 38%,transparent 62%);
@@ -184,6 +185,8 @@ h1,h2,h3,h4,p{margin:0}
 .car-name{font-family:var(--serif);font-size:21px;line-height:1.4}
 .car-tag{font-size:12.5px;color:var(--muted-2);font-weight:300;min-height:1.4em}
 .car-foot{margin-block-start:auto;padding-block-start:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.car-more{font-size:12.5px;color:var(--muted-2);border-block-end:1px solid transparent}
+.car-more:hover{color:var(--gold);border-color:var(--gold-dim)}
 .car-go{
   font-size:12.5px;color:var(--ivory);display:inline-flex;align-items:center;gap:7px;
   padding-block-end:3px;border-block-end:1px solid var(--gold-dim);transition:border-color .3s,color .3s
@@ -278,18 +281,21 @@ h1,h2,h3,h4,p{margin:0}
 
 
 /* ---------- mawkab ---------- */
-.count-chips{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px 16px}
-.chip{min-width:46px;height:40px;padding:0 12px;border:1px solid rgba(201,169,106,.3);background:transparent;color:var(--ivory);font:inherit;font-size:14px;cursor:pointer}
+.count-chips{display:flex;gap:6px;flex-wrap:nowrap;margin-block:10px 16px}
+.chip{flex:1 1 0;min-width:0;height:38px;padding:0 4px;border:1px solid rgba(201,169,106,.3);background:transparent;color:var(--ivory);font:inherit;font-size:13.5px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
-.proc-wrap{position:relative;background:linear-gradient(180deg,#0d0d0f,#141416 55%,#0b0b0c);border:1px solid rgba(201,169,106,.18);padding:14px 10px 12px}
-.proc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:10px;position:relative}
+.proc-wrap{position:relative;background:linear-gradient(180deg,#0d0d0f,#141416 55%,#0b0b0c);border:1px solid rgba(201,169,106,.18);padding:10px;overflow:hidden}
+.proc-wrap[hidden]{display:none}
+.proc{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:6px;position:relative}
 .proc:empty{display:none}
-.slot{position:relative;flex:0 0 auto;width:132px;scroll-snap-align:start;border:1px solid rgba(201,169,106,.22);background:#0c0c0e;overflow:hidden}
-.slot:first-child{width:178px;border-color:rgba(201,169,106,.5)}
+.slot{position:relative;min-width:0;border:1px solid rgba(201,169,106,.22);background:#0c0c0e;overflow:hidden}
+.slot:first-child{border-color:rgba(201,169,106,.5)}
 .slot .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#17171a,#0b0b0c 72%);display:grid;place-items:center}
 .slot .ph img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(118% 104% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(118% 104% at 50% 52%,#000 58%,transparent 100%)}
 .slot .plus{font-size:22px;color:rgba(201,169,106,.55);font-weight:300}
-.slot .lbl{font-size:10.5px;line-height:1.55;padding:7px 6px 8px;text-align:center;color:var(--muted-2)}
+.slot .lbl{font-size:10.5px;line-height:1.45;padding:6px 3px 7px;text-align:center;color:var(--muted-2);word-break:break-word}
+.proc[data-n="4"] .slot .lbl{font-size:9.5px}
+.proc[data-n="5"] .slot .lbl,.proc[data-n="6"] .slot .lbl{font-size:9px;padding:5px 2px 6px}
 .slot.filled .lbl{color:var(--ivory)}
 .slot .slotbtn{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
 .proc-hint{font-size:11px;color:var(--gold);opacity:.8;margin-block-start:8px;text-align:center}
@@ -310,6 +316,12 @@ h1,h2,h3,h4,p{margin:0}
 .panel-title{font-family:var(--serif);font-size:22px;margin-block-end:4px}
 .panel-note{font-size:12.5px;color:var(--muted-2);margin-block-end:22px}
 .field{margin-block-end:18px}
+.datewrap{position:relative}
+.datewrap .inp{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dateface{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:#0c0c0e;border:1px solid rgba(201,169,106,.22);color:var(--ivory);font:inherit;font-size:15px;text-align:start}
+.dateface .ph{color:var(--muted-2)}
+.dateface.has .ph{display:none}
+.dateface:not(.has) .dv{display:none}
 .field label{display:block;font-size:12.5px;color:var(--muted);margin-block-end:8px;letter-spacing:.02em}
 .field label b{color:var(--gold);font-weight:400}
 .inp{
@@ -426,6 +438,36 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .rv{opacity:1;transform:none}
 }
+/* ---------- car detail ---------- */
+.cd{padding-block:clamp(88px,14vw,120px) clamp(60px,10vw,90px)}
+.cd-back{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted-2);margin-block-end:16px}
+.cd-back:hover{color:var(--gold)}
+.cd-head{margin-block-end:20px}
+.cd-name{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7.6vw,50px);line-height:1.3}
+.cd-tag{margin-block-start:8px;font-size:13px;color:var(--muted-2)}
+.cd-media{position:relative;border:1px solid rgba(201,169,106,.2);overflow:hidden;background:#0c0c0e}
+.cd-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cd-play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(6,6,7,.22);cursor:pointer}
+.cd-play span{width:66px;height:66px;border-radius:50%;border:1px solid var(--gold);background:rgba(10,10,12,.55);color:var(--gold);display:grid;place-items:center;font-size:19px;padding-inline-start:3px}
+.cd-video video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+.cd-fallback{margin-block-start:10px;font-size:12px;color:var(--muted-2)}
+.cd-fallback a{color:var(--gold);border-block-end:1px solid var(--gold-dim)}
+.cd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-block:20px 26px}
+.cd-galhead{margin-block-start:8px}
+.cd-galtitle{font-family:var(--serif);font-weight:400;font-size:clamp(20px,5vw,28px)}
+.cd-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-block-start:14px}
+@media(min-width:640px){.cd-gal{grid-template-columns:repeat(3,1fr);gap:10px}}
+.cd-th{padding:0;border:1px solid rgba(201,169,106,.18);background:#0c0c0e;cursor:pointer;overflow:hidden}
+.cd-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.cd-th:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,6,7,.95);display:grid;place-items:center;padding:12px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:84vh;object-fit:contain}
+.lb-x,.lb-p,.lb-n{position:absolute;width:42px;height:42px;display:grid;place-items:center;background:rgba(14,14,16,.85);border:1px solid rgba(201,169,106,.32);color:var(--ivory);font-size:18px;cursor:pointer}
+.lb-x{top:14px;inset-inline-end:14px}
+.lb-p{inset-inline-start:12px;top:50%;translate:0 -50%}
+.lb-n{inset-inline-end:12px;top:50%;translate:0 -50%}
+.lb-c{position:absolute;inset-block-end:16px;font-size:12px;color:var(--muted-2);letter-spacing:.1em}
 </style>
 </head>
 <body>
@@ -506,8 +548,8 @@ const CONFIG = {
   // أول صورة في كل عربية هي الرئيسية، والباقي بيظهر كمعرض صغير تحتها.
   cars: [
     { id: "ghost-r", name: "رولز رويس جوست أحمر", tag: "أحمر · فئة فخمة", cat: "فخمة", photos: ["rghost-1", "rghost-2", "rghost-4", "rghost-3"], shape: 0 },
-    { id: "ghost-w", name: "رولز رويس جوست أبيض", tag: "أبيض · فئة فخمة", cat: "فخمة", photos: ["ghostw-1"], shape: 0 },
-    { id: "ghost-b", name: "رولز رويس جوست أزرق", tag: "أزرق · فئة فخمة", cat: "فخمة", photos: ["ghostb-1"], shape: 0 },
+    { id: "ghost-w", name: "رولز رويس جوست أبيض", tag: "أبيض · فئة فخمة", cat: "فخمة", photos: ["ghostw-1", "ghostw-2", "ghostw-3", "ghostw-4"], shape: 0 },
+    { id: "ghost-b", name: "رولز رويس جوست أزرق", tag: "أزرق · فئة فخمة", cat: "فخمة", photos: ["ghostb-1", "ghostb-2", "ghostb-3"], shape: 0 },
     { id: "maybach", name: "مرسيدس مايباخ", tag: "فئة فخمة", cat: "فخمة", photos: ["maybach-1", "maybach-3", "maybach-2"], shape: 2 },
     { id: "limo", name: "كرايسلر 300 ليموزين", tag: "ليموزين طويلة", cat: "ليموزين", photos: ["limo-2", "limo-1", "limo-3", "limo-4"], shape: 3 },
     { id: "x6", name: "بي إم دبليو X6", tag: "SUV", cat: "SUV", photos: ["x6-5", "x6-1", "x6-4", "x6-3", "x6-2"], shape: 0 },
@@ -668,7 +710,7 @@ function viewHome() {
     return `
     <article class="car rv" data-cat="${esc(c.cat || "")}">
       <div class="car-top">
-        <a class="car-media" href="#/book?car=${encodeURIComponent(c.id)}" aria-label="اطلب ${esc(c.name)}">
+        <a class="car-media" href="#/car/${encodeURIComponent(c.id)}" aria-label="شوف صور ${esc(c.name)}">
           ${IMG(ph[0])
             ? `<img class="car-hero" src="${IMG(ph[0])}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
             : `<div class="car-ph">${carSvg(c.shape ?? i)}<span>الصور قريبًا</span></div>`}
@@ -679,6 +721,7 @@ function viewHome() {
         <h3 class="car-name">${esc(c.name)}</h3>
         <p class="car-tag">${esc(c.tag || "")}</p>
         <div class="car-foot">
+          <a class="car-more" href="#/car/${encodeURIComponent(c.id)}">كل الصور</a>
           <a class="car-go" href="#/book?car=${encodeURIComponent(c.id)}">اطلب <span aria-hidden="true">←</span></a>
         </div>
       </div>
@@ -793,13 +836,17 @@ function renderProc(){
     const c = CONFIG.cars.find(x => x.id === book.slots[i]);
     html += `<div class="slot ${c ? "filled" : ""}" role="listitem">
       <div class="ph">${c && cover(c) ? `<img src="${esc(cover(c))}" alt="${esc(c.name)}">` : `<span class="plus">+</span>`}</div>
-      <div class="lbl">${esc(slotLabel(i))}${c ? `<br>${esc(c.name)}` : ""}</div>
+      <div class="lbl">${esc(slotLabel(i))}${c && n < 5 ? `<br>${esc(c.name)}` : ""}</div>
       <button type="button" class="slotbtn" data-slot="${i}" aria-label="${esc(slotLabel(i))}${c ? "، " + esc(c.name) : "، فاضي"}"></button>
     </div>`;
   }
   el.innerHTML = html;
+  el.style.setProperty("--cols", String(n <= 6 ? Math.max(1, n) : 4));
+  el.dataset.n = String(n);
+  const wrap = el.closest(".proc-wrap");
+  if (wrap) wrap.hidden = n === 0;
   const hint = $("#proc-hint");
-  if (hint) hint.hidden = el.scrollWidth <= el.clientWidth + 4;
+  if (hint) hint.hidden = true;
 }
 
 function updateSummary(){
@@ -914,7 +961,10 @@ function viewBook(params) {
           <div class="row2">
             <div class="field" id="f-date">
               <label for="date">تاريخ الفرح <b>*</b></label>
-              <input class="inp" id="date" type="date" min="${todayISO()}" inputmode="numeric" value="${esc(preDate)}">
+              <div class="datewrap">
+                <button type="button" class="dateface${preDate ? " has" : ""}" id="date-face" tabindex="-1" aria-hidden="true"><span class="dv">${preDate ? fmtDate(preDate) : ""}</span><span class="ph">اختار التاريخ</span></button>
+                <input class="inp" id="date" type="date" min="${todayISO()}" inputmode="numeric" value="${esc(preDate)}" aria-label="تاريخ الفرح">
+              </div>
               <div class="hint" id="h-date"></div>
               <div class="err">اختار تاريخ بعد النهارده</div>
             </div>
@@ -993,6 +1043,8 @@ function bindBook() {
     $("#s-time").textContent = book.time ? fmtTime(book.time) : "·";
     $("#s-place").textContent = book.place ? book.place : "·";
     $("#h-date").textContent = book.date ? fmtDate(book.date) : "";
+    const df = $("#date-face");
+    if (df) { df.classList.toggle("has", !!book.date); const dv = df.querySelector(".dv"); if (dv) dv.textContent = book.date ? fmtDate(book.date) : ""; }
     $("#h-time").textContent = book.time ? fmtTime(book.time) : "";
   };
   upd();
@@ -1262,6 +1314,84 @@ function render(html) {
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
+/* =========================== CAR DETAIL =========================== */
+function ensureLb() {
+  if ($("#lb")) return;
+  const d = document.createElement("div");
+  d.id = "lb"; d.className = "lb"; d.hidden = true;
+  d.innerHTML = `<button type="button" class="lb-x" aria-label="قفل">✕</button>
+    <button type="button" class="lb-p" aria-label="الصورة اللي قبل">‹</button>
+    <img alt="">
+    <button type="button" class="lb-n" aria-label="الصورة اللي بعد">›</button>
+    <div class="lb-c"></div>`;
+  document.body.appendChild(d);
+}
+
+function viewCar(id) {
+  const c = CONFIG.cars.find(x => x.id === id);
+  if (!c) return viewHome();
+  const ph = (c.photos || []).filter(p => IMG(p));
+  const poster = ph[0] ? IMG(ph[0]) : "";
+  const video = c.video || "";
+  const media = poster
+    ? `<img src="${poster}" alt="${esc(c.name)}">`
+    : `<div class="car-ph">${carSvg(c.shape ?? 0)}<span>الصور قريبًا</span></div>`;
+  return `
+  <section class="cd">
+    <div class="wrap">
+      <a class="cd-back" href="#/">→ كل العربيات</a>
+      <div class="cd-head">
+        <div class="kicker">${esc(c.cat || "عربيات")}</div>
+        <h1 class="cd-name ar">${esc(c.name)}</h1>
+        <p class="cd-tag">${esc(c.tag || "")}</p>
+      </div>
+      <div class="cd-video" id="cd-video">
+        ${video
+          ? `<div class="cd-media">${media}<button type="button" class="cd-play" id="cd-play" aria-label="شغّل فيديو ${esc(c.name)}"><span aria-hidden="true">▶</span></button></div>
+             <p class="cd-fallback">الفيديو مش شغال؟ <a href="${esc(video)}" target="_blank" rel="noopener noreferrer">افتحه من هنا</a></p>`
+          : `<div class="cd-media">${media}</div>
+             <p class="cd-fallback">فيديو العربية هيتحط هنا قريب.</p>`}
+      </div>
+      <div class="cd-acts">
+        <a class="btn btn-gold" href="#/book?car=${encodeURIComponent(c.id)}">احجز العربية دي</a>
+        ${CONFIG.phone ? `<a class="btn btn-ghost" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}">كلم المكتب</a>` : ""}
+      </div>
+      ${ph.length ? `<div class="cd-galhead"><div class="kicker">صور العربية</div><h2 class="cd-galtitle">${toAr(ph.length)} صور</h2></div>
+      <div class="cd-gal">${ph.map((k, i) => `<button type="button" class="cd-th" data-i="${i}" aria-label="صورة ${toAr(i + 1)} من ${toAr(ph.length)}"><img src="${IMG(k)}" alt="${esc(c.name)}، صورة ${toAr(i + 1)}" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}
+    </div>
+  </section>`;
+}
+
+function bindCar(id) {
+  const c = CONFIG.cars.find(x => x.id === id);
+  if (!c) return;
+  const ph = (c.photos || []).filter(p => IMG(p));
+  const play = $("#cd-play");
+  if (play) play.addEventListener("click", () => {
+    const box = $("#cd-video");
+    if (!box || !c.video) return;
+    box.innerHTML = `<video controls playsinline preload="none" src="${esc(c.video)}"></video>`;
+    const v = box.querySelector("video");
+    if (v) v.play().catch(() => {});
+  });
+  if (!ph.length) return;
+  ensureLb();
+  const lb = $("#lb"), img = lb.querySelector("img"), cap = lb.querySelector(".lb-c");
+  let cur = 0;
+  const show = i => { cur = (i + ph.length) % ph.length; img.src = IMG(ph[cur]); cap.textContent = toAr(cur + 1) + " / " + toAr(ph.length); };
+  document.querySelectorAll(".cd-th").forEach(b => b.addEventListener("click", () => { show(+b.dataset.i); lb.hidden = false; }));
+  lb.querySelector(".lb-x").onclick = () => { lb.hidden = true; };
+  lb.querySelector(".lb-p").onclick = () => show(cur - 1);
+  lb.querySelector(".lb-n").onclick = () => show(cur + 1);
+  lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lb.hidden = true;
+    if (e.key === "ArrowLeft") show(cur + 1);
+    if (e.key === "ArrowRight") show(cur - 1);
+  });
+}
+
 function route() {
   const h = location.hash || "#/";
   if (!h.startsWith("#/")) {
@@ -1273,6 +1403,7 @@ function route() {
   }
   const [path, qs] = h.slice(1).split("?");
   const params = new URLSearchParams(qs || "");
+  if (path.startsWith("/car/")) { const cid = decodeURIComponent(path.slice(5)); render(viewCar(cid)); bindCar(cid); return; }
   if (path === "/book") { render(viewBook(params)); bindBook(); return; }
   if (path === "/owner") {
     if (Owner.session) { render(viewDash()); bindDash(); }
