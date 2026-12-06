@@ -309,6 +309,9 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 .done-mark::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(201,169,106,.2);border-radius:50%}
 .done h2{font-family:var(--serif);font-size:28px;margin-block-end:12px}
 .done p{color:var(--muted);font-size:14.5px;font-weight:300;line-height:1.9}
+.done-tel{display:inline-flex;align-items:center;gap:9px;margin-block-start:18px;font-size:13px;color:var(--gold);border:1px solid rgba(201,169,106,.32);padding:9px 16px;transition:border-color .3s,color .3s,background .3s}
+.done-tel b{font-weight:400;color:var(--ivory);letter-spacing:.04em}
+.done-tel:hover{border-color:var(--gold);background:rgba(201,169,106,.1)}
 .code{
   display:inline-block;margin-block:22px;padding:9px 20px;border:1px dashed var(--gold-dim);
   font-family:var(--latin);font-size:19px;letter-spacing:.16em;color:var(--gold-2);direction:ltr
@@ -419,6 +422,7 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 <script src="assets/data-10.js"></script>
 <script src="assets/data-11.js"></script>
 <script src="assets/data-12.js"></script>
+<script src="assets/data-13.js"></script>
 
 <script>
 /* =======================================================================
@@ -432,7 +436,8 @@ const CONFIG = {
   brandLatin: "El-Gawhary Car",
   brandArabic: "الجواهري كار",
   ownerName: "عادل الجوهري",
-  phone: "",          // TODO من عمر: رقم المكتب
+  phone: "01029700778",          // رقم المكتب زي ما بيظهر في الموقع
+  phoneTel: "+201029700778",     // نفس الرقم بصيغة دولية عشان زرار الاتصال
   whatsapp: "",       // TODO: واتساب المكتب (لو مختلف)
   address: "",        // TODO: عنوان المكتب
   hours: "",          // TODO: مواعيد الشغل
@@ -447,7 +452,7 @@ const CONFIG = {
     { id: "troc", name: "فولكس فاجن T-Roc كابريوليه", tag: "كابريوليه", cat: "كابريوليه", photos: ["troc-1", "troc-4", "troc-5", "troc-6", "troc-2", "troc-3"], shape: 0 },
     { id: "c300", name: "كرايسلر 300 (وش جوست)", tag: "سيدان · وش رولز", cat: "سيدان", photos: ["c300-1", "c300-2", "c300-3", "c300-4", "c300-5"], shape: 4 },
     { id: "eclass", name: "مرسيدس E-Class", tag: "سيدان · أسود", cat: "سيدان", photos: ["eclass-1"], shape: 2 },
-    { id: "x6", name: "بي إم دبليو X6", tag: "SUV", cat: "SUV", photos: ["x6-1"], shape: 3 },
+    { id: "x6", name: "بي إم دبليو X6", tag: "SUV", cat: "SUV", photos: ["x6-5", "x6-1", "x6-4", "x6-3", "x6-2"], shape: 0 },
     { id: "cclass", name: "مرسيدس C-Class", tag: "سيدان", cat: "سيدان", photos: ["cclass-1", "cclass-2"], shape: 0 },
     { id: "m3", name: "بي إم دبليو M3", tag: "سيدان رياضي", cat: "سيدان", photos: ["m3-1", "m3-3", "m3-2", "m3-4"], shape: 1 },
     { id: "aclass-b", name: "مرسيدس A-Class أسود", tag: "سيدان · أسود", cat: "سيدان", photos: ["aclassb-1", "aclassb-3", "aclassb-2"], shape: 2 },
@@ -493,6 +498,7 @@ const el = (tag, attrs = {}, html = "") => {
   if (html) n.innerHTML = html;
   return n;
 };
+const TELICON = `<svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></svg>`;
 const FBICON = `<svg class="fb-ico" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = v => (v ? esc(v) : "");
@@ -616,7 +622,7 @@ function viewHome() {
     </article>`;}).join("");
 
   const contact = [
-    CONFIG.phone ? `<div class="contact-row"><span>تليفون</span><a href="tel:${esc(CONFIG.phone)}" dir="ltr"><b>${esc(CONFIG.phone)}</b></a></div>` : "",
+    CONFIG.phone ? `<div class="contact-row"><span>تليفون</span><a class="fb-inline" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<b dir="ltr">${esc(CONFIG.phone)}</b></a></div>` : "",
     CONFIG.whatsapp ? `<div class="contact-row"><span>واتساب</span><a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}" dir="ltr"><b>${esc(CONFIG.whatsapp)}</b></a></div>` : "",
     CONFIG.address ? `<div class="contact-row"><span>العنوان</span><b>${esc(CONFIG.address)}</b></div>` : "",
     CONFIG.hours ? `<div class="contact-row"><span>المواعيد</span><b>${esc(CONFIG.hours)}</b></div>` : "",
@@ -871,6 +877,7 @@ function viewDone(req) {
         </div>
         <h2>طلبك وصل للمكتب</h2>
         <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز. لو محتاج تعدل حاجة، قوله في التليفون.</p>
+        ${CONFIG.phone ? `<a class="done-tel" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span>لو محتاج تكلم المكتب</span><b dir="ltr">${esc(CONFIG.phone)}</b></a>` : ""}
         <div class="code">${esc(req.id)}</div>
         <div class="sum-row" style="text-align:start;border-block-end:0"><span>${esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-block-start:26px">
@@ -1065,9 +1072,14 @@ function route() {
 function boot() {
   $("#year").textContent = new Date().getFullYear();
   $("#foot-links").innerHTML = `<a href="#/owner">دخول المكتب</a>`;
-  if (CONFIG.facebook) {
-    $("#foot-social").innerHTML = `<a class="fb-link" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<span>فيسبوك</span></a>`;
+  const soc = [];
+  if (CONFIG.phone) {
+    soc.push(`<a class="fb-link" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span dir="ltr">${esc(CONFIG.phone)}</span></a>`);
   }
+  if (CONFIG.facebook) {
+    soc.push(`<a class="fb-link" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="صفحة ${esc(CONFIG.brandArabic)} على فيسبوك، تفتح في تاب جديد">${FBICON}<span>فيسبوك</span></a>`);
+  }
+  $("#foot-social").innerHTML = soc.join("");
   const head = $("#head");
   const onScroll = () => head.classList.toggle("solid", window.scrollY > 24);
   window.addEventListener("scroll", onScroll, { passive: true });
