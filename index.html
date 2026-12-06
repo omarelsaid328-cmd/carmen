@@ -276,6 +276,32 @@ h1,h2,h3,h4,p{margin:0}
 .fb-inline b{font-weight:400;border-block-end:1px solid var(--gold-dim);padding-block-end:2px}
 .fb-inline:hover b{border-color:var(--gold);color:var(--gold-2)}
 
+
+/* ---------- mawkab ---------- */
+.count-chips{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px 16px}
+.chip{min-width:46px;height:40px;padding:0 12px;border:1px solid rgba(201,169,106,.3);background:transparent;color:var(--ivory);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
+.proc-wrap{position:relative;background:linear-gradient(180deg,#0d0d0f,#141416 55%,#0b0b0c);border:1px solid rgba(201,169,106,.18);padding:14px 10px 12px}
+.proc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:10px;position:relative}
+.proc:empty{display:none}
+.slot{position:relative;flex:0 0 auto;width:132px;scroll-snap-align:start;border:1px solid rgba(201,169,106,.22);background:#0c0c0e;overflow:hidden}
+.slot:first-child{width:178px;border-color:rgba(201,169,106,.5)}
+.slot .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#17171a,#0b0b0c 72%);display:grid;place-items:center}
+.slot .ph img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(118% 104% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(118% 104% at 50% 52%,#000 58%,transparent 100%)}
+.slot .plus{font-size:22px;color:rgba(201,169,106,.55);font-weight:300}
+.slot .lbl{font-size:10.5px;line-height:1.55;padding:7px 6px 8px;text-align:center;color:var(--muted-2)}
+.slot.filled .lbl{color:var(--ivory)}
+.slot .slotbtn{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
+.proc-hint{font-size:11px;color:var(--gold);opacity:.8;margin-block-start:8px;text-align:center}
+.picker[hidden]{display:none}
+.picker{position:fixed;inset:0;z-index:80;background:rgba(6,6,7,.88);backdrop-filter:blur(6px);display:grid;place-items:end center;padding:16px}
+.picker-in{width:100%;max-width:520px;max-height:82vh;overflow:auto;background:#0e0e10;border:1px solid rgba(201,169,106,.28);padding:16px}
+.picker-head{display:flex;justify-content:space-between;align-items:center;margin-block-end:12px}
+.picker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pk{display:flex;flex-direction:column;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.12);padding:0 0 8px;color:var(--ivory);font:inherit;font-size:11.5px;cursor:pointer;text-align:center}
+.pk img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pk[aria-pressed="true"]{border-color:var(--gold)}
+
 /* ---------- booking ---------- */
 .book{min-height:100svh;padding-block:96px 60px}
 .book-grid{display:grid;gap:26px;margin-block-start:26px}
@@ -324,6 +350,12 @@ textarea.inp{height:auto;min-height:88px;padding-block:12px;resize:vertical;line
 .done-tel{display:inline-flex;align-items:center;gap:9px;margin-block-start:18px;font-size:13px;color:var(--gold);border:1px solid rgba(201,169,106,.32);padding:9px 16px;transition:border-color .3s,color .3s,background .3s}
 .done-tel b{font-weight:400;color:var(--ivory);letter-spacing:.04em}
 .done-tel:hover{border-color:var(--gold);background:rgba(201,169,106,.1)}
+.done-cars{margin-block-start:14px;border-block-start:1px solid rgba(201,169,106,.14);padding-block-start:12px;text-align:start}
+.done-car{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);padding-block:5px}
+.done-car b{font-weight:400;color:var(--ivory)}
+.own-cars{margin-block-start:6px;font-size:12px;color:var(--muted-2)}
+.own-cars div{display:flex;gap:8px;padding-block:2px}
+.own-cars span{color:var(--gold);opacity:.8}
 .done-wa{margin-block-start:22px}
 .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:340px}
 .wa-btn .fb-ico{width:15px;height:15px}
@@ -743,11 +775,82 @@ function viewHome() {
 /* =========================== BOOKING =========================== */
 let book = null;
 
+
+/* ---------- mawkab helpers ---------- */
+function slotLabel(i){ return i === 0 ? "عربية العريس" : i === 1 ? "عربية العروسة" : "عربية ضيوف " + toAr(i - 1); }
+
+function renderProc(){
+  const el = $("#proc"); if (!el) return;
+  const n = book.count || 0;
+  let html = "";
+  for (let i = 0; i < n; i++) {
+    const c = CONFIG.cars.find(x => x.id === book.slots[i]);
+    html += `<div class="slot ${c ? "filled" : ""}" role="listitem">
+      <div class="ph">${c && cover(c) ? `<img src="${esc(cover(c))}" alt="${esc(c.name)}">` : `<span class="plus">+</span>`}</div>
+      <div class="lbl">${esc(slotLabel(i))}${c ? `<br>${esc(c.name)}` : ""}</div>
+      <button type="button" class="slotbtn" data-slot="${i}" aria-label="${esc(slotLabel(i))}${c ? "، " + esc(c.name) : "، فاضي"}"></button>
+    </div>`;
+  }
+  el.innerHTML = html;
+  const hint = $("#proc-hint");
+  if (hint) hint.hidden = el.scrollWidth <= el.clientWidth + 4;
+}
+
+function updateSummary(){
+  const el = $("#s-car"); if (!el) return;
+  if (book.mode === "mawkab") {
+    const names = book.slots.map(id => (CONFIG.cars.find(c => c.id === id) || {}).name).filter(Boolean);
+    el.textContent = book.count ? `موكب · ${toAr(book.count)} عربيات` + (names.length ? ` — ${names.join("، ")}` : "") : "·";
+  } else {
+    const c = CONFIG.cars.find(x => x.id === book.carId);
+    el.textContent = c ? c.name : "·";
+  }
+}
+
+function bindMawkab(){
+  const picker = $("#picker");
+  let editing = -1;
+  const openPicker = i => {
+    editing = i;
+    $("#picker-title").textContent = slotLabel(i);
+    picker.hidden = false;
+    picker.querySelectorAll(".pk").forEach(b => b.setAttribute("aria-pressed", String(book.slots[i] === b.dataset.car)));
+  };
+  document.querySelectorAll("#mode-pick .pick-opt").forEach(b => b.addEventListener("click", () => {
+    book.mode = b.dataset.mode;
+    document.querySelectorAll("#mode-pick .pick-opt").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const f = $("#f-car"), m = $("#mawkab-block");
+    if (f) f.hidden = book.mode === "mawkab";
+    if (m) m.hidden = book.mode !== "mawkab";
+    updateSummary();
+  }));
+  document.querySelectorAll("#count-chips .chip").forEach(b => b.addEventListener("click", () => {
+    book.count = +b.dataset.count;
+    book.slots = book.slots.slice(0, book.count);
+    while (book.slots.length < book.count) book.slots.push("");
+    document.querySelectorAll("#count-chips .chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderProc(); updateSummary();
+  }));
+  const proc = $("#proc");
+  if (proc) proc.addEventListener("click", e => {
+    const b = e.target.closest(".slotbtn"); if (b) openPicker(+b.dataset.slot);
+  });
+  if (picker) {
+    picker.addEventListener("click", e => {
+      if (e.target === picker) { picker.hidden = true; return; }
+      const pk = e.target.closest(".pk");
+      if (pk && editing > -1) { book.slots[editing] = pk.dataset.car; picker.hidden = true; renderProc(); updateSummary(); return; }
+      if (e.target.closest("#picker-close")) picker.hidden = true;
+      if (e.target.closest("#picker-clear") && editing > -1) { book.slots[editing] = ""; picker.hidden = true; renderProc(); updateSummary(); }
+    });
+  }
+}
+
 function viewBook(params) {
   const pre = params.get("car") || "";
   const d = params.get("date") || "";
   const preDate = /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= todayISO() ? d : "";
-  book = { carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
+  book = { mode: "one", count: 0, slots: [], carId: CONFIG.cars.some(c => c.id === pre) ? pre : (CONFIG.cars[0] ? CONFIG.cars[0].id : ""), date: preDate, time: "", place: "", name: "", phone: "", note: "" };
   return `
   <section class="book">
     <div class="wrap">
@@ -761,6 +864,33 @@ function viewBook(params) {
         <form class="panel" id="book-form" novalidate>
           <h2 class="panel-title">تفاصيل الطلب</h2>
           <p class="panel-note">العلامة <b style="color:var(--gold)">*</b> معناها مطلوب.</p>
+
+          <div class="field" id="f-mode">
+            <label>محتاج إيه؟ <b>*</b></label>
+            <div class="pick mode-pick" id="mode-pick" role="group" aria-label="نوع الطلب">
+              <button type="button" class="pick-opt" data-mode="one" aria-pressed="true">
+                <span class="dot"></span>
+                <span><span class="t">عربية واحدة</span><span class="s">عربية واحدة للزفة</span></span>
+              </button>
+              <button type="button" class="pick-opt" data-mode="mawkab" aria-pressed="false">
+                <span class="dot"></span>
+                <span><span class="t">موكب</span><span class="s">أكتر من عربية في صف واحد</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="mawkab-block" hidden>
+            <label>كام عربية في الموكب؟</label>
+            <div class="count-chips" id="count-chips" role="group" aria-label="عدد عربيات الموكب">
+              ${[2, 3, 4, 5, 6].map(n => `<button type="button" class="chip" data-count="${n}" aria-pressed="false">${toAr(n)}</button>`).join("")}
+              <button type="button" class="chip" data-count="7" aria-pressed="false">أكتر</button>
+            </div>
+            <div class="proc-wrap">
+              <div class="proc" id="proc" role="list" aria-label="صف الموكب"></div>
+              <div class="proc-hint" id="proc-hint" hidden>في عربيات كتير، اسحب على الجنب تشوف الباقي</div>
+            </div>
+            <div class="err">اختار عدد العربيات الأول</div>
+          </div>
 
           <div class="field" id="f-car">
             <label>العربية <b>*</b></label>
@@ -820,12 +950,27 @@ function viewBook(params) {
         <aside class="panel summary" aria-label="ملخص الطلب">
           <h2 class="panel-title">ملخص الطلب</h2>
           <p class="panel-note">بيتحدّث وانت بتكتب.</p>
-          <div class="sum-row"><span>العربية</span><b id="s-car">·</b></div>
+          <div class="sum-row"><span>الطلب</span><b id="s-car">·</b></div>
           <div class="sum-row"><span>التاريخ</span><b id="s-date">·</b></div>
           <div class="sum-row"><span>الساعة</span><b id="s-time">·</b></div>
           <div class="sum-row"><span>المكان</span><b id="s-place">·</b></div>
           <div class="sum-total"><span>الدفع</span><span>بعد التأكيد بالتليفون</span></div>
         </aside>
+      </div>
+    </div>
+    <div class="picker" id="picker" hidden>
+      <div class="picker-in" role="dialog" aria-modal="true" aria-label="اختار العربية">
+        <div class="picker-head">
+          <b id="picker-title">اختار العربية</b>
+          <button type="button" class="mini plain" id="picker-close">إغلاق</button>
+        </div>
+        <div class="picker-grid" id="picker-grid">
+          ${CONFIG.cars.map(c => `<button type="button" class="pk" data-car="${esc(c.id)}">
+            ${cover(c) ? `<img src="${esc(cover(c))}" alt="" loading="lazy">` : ""}
+            <span>${esc(c.name)}</span>
+          </button>`).join("")}
+        </div>
+        <button type="button" class="mini plain" id="picker-clear" style="margin-block-start:10px">امسح العربية من المكان ده</button>
       </div>
     </div>
   </section>`;
@@ -862,6 +1007,7 @@ function bindBook() {
       upd();
     });
   };
+  bindMawkab(); updateSummary();
   bind("date", "date"); bind("time", "time"); bind("place", "place");
   bind("name", "name"); bind("phone", "phone"); bind("note", "note");
 
@@ -869,7 +1015,12 @@ function bindBook() {
     e.preventDefault();
     let bad = null;
     const mark = (id, isBad) => { const f = $("#f-" + id); if (f) f.classList.toggle("bad", isBad); if (isBad && !bad) bad = f; };
-    mark("car", !book.carId);
+    mark("car", book.mode === "one" && !book.carId);
+    if (book.mode === "mawkab") {
+      const mb = $("#f-mawkab-block");
+      const ok = !!book.count;
+      if (mb) { mb.classList.toggle("bad", !ok); if (!ok && !bad) bad = mb; }
+    }
     mark("date", !book.date || book.date < todayISO());
     mark("time", !book.time);
     mark("place", book.place.trim().length < 3);
@@ -882,7 +1033,10 @@ function bindBook() {
     const req = {
       id: "CR-" + String(1000 + all.length + 1),
       carId: book.carId,
-      carName: car.name,
+      type: book.mode,
+      carName: book.mode === "mawkab" ? "موكب" : car.name,
+      count: book.mode === "mawkab" ? book.count : 1,
+      cars: book.mode === "mawkab" ? book.slots.map(id => (CONFIG.cars.find(c => c.id === id) || {}).name).filter(Boolean) : [],
       date: book.date,
       time: book.time,
       place: book.place.trim(),
@@ -899,7 +1053,12 @@ function bindBook() {
 
 function waText(req) {
   const lines = [`طلب حجز جديد من موقع ${CONFIG.brandArabic}`];
-  if (req.carName) lines.push(`العربية: ${req.carName}`);
+  if (req.type === "mawkab") {
+    const names = (req.cars || []).join("، ");
+    lines.push(`موكب — ${req.count} عربيات` + (names ? `: ${names}` : ""));
+  } else if (req.carName) {
+    lines.push(`العربية: ${req.carName}`);
+  }
   if (req.date) lines.push(`التاريخ: ${fmtDate(req.date)}`);
   if (req.time) lines.push(`الميعاد: ${fmtTime(req.time)}`);
   if (req.place) lines.push(`مكان الاستلام: ${req.place}`);
@@ -922,7 +1081,8 @@ function viewDone(req) {
         <p>${esc(CONFIG.ownerName)} هيكلمك على رقمك <b dir="ltr" style="color:var(--ivory)">${esc(req.phone)}</b> يأكد الحجز. لو محتاج تعدل حاجة، قوله في التليفون.</p>
         ${CONFIG.phone ? `<a class="done-tel" href="tel:${esc(CONFIG.phoneTel || CONFIG.phone)}" aria-label="اتصل بالمكتب على ${esc(CONFIG.phone)}">${TELICON}<span>لو محتاج تكلم المكتب</span><b dir="ltr">${esc(CONFIG.phone)}</b></a>` : ""}
         <div class="code">${esc(req.id)}</div>
-        <div class="sum-row" style="text-align:start;border-block-end:0"><span>${esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
+        <div class="sum-row" style="text-align:start;border-block-end:0"><span>${req.type === "mawkab" ? `موكب · ${toAr(req.count)} عربيات` : esc(req.carName)}</span><b>${fmtDate(req.date)} — ${fmtTime(req.time)}</b></div>
+        ${req.type === "mawkab" && (req.cars || []).length ? `<div class="done-cars">${req.cars.map((n, i) => `<div class="done-car"><span>${esc(slotLabel(i))}</span><b>${esc(n)}</b></div>`).join("")}</div>` : ""}
         ${CONFIG.whatsapp ? `<div class="done-wa">
           <a class="btn btn-gold wa-btn" href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ""))}?text=${encodeURIComponent(waText(req))}" target="_blank" rel="noopener noreferrer" aria-label="ابعت تفاصيل طلبك على واتساب للمكتب، تفتح في تاب جديد">${WAICON}<span>ابعت التفاصيل على واتساب</span></a>
           <p class="wa-note">هيفتح واتساب ورسالة فيها تفاصيل طلبك جاهزة، كل اللي عليك تبعت.</p>
@@ -1031,7 +1191,8 @@ function reqCard(r) {
       <span class="badge ${badge[0]}">${badge[1]}</span>
     </div>
     <div class="req-grid">
-      <div><span>العربية</span>${esc(r.carName)}</div>
+      <div><span>${r.type === "mawkab" ? "الطلب" : "العربية"}</span>${r.type === "mawkab" ? `موكب · ${toAr(r.count)} عربيات` : esc(r.carName)}</div>
+      ${r.type === "mawkab" && (r.cars || []).length ? `<div class="own-cars">${r.cars.map((n, i) => `<div><span>${esc(slotLabel(i))}</span>${esc(n)}</div>`).join("")}</div>` : ""}
       <div><span>التاريخ</span>${fmtDate(r.date)}</div>
       <div><span>الساعة</span>${fmtTime(r.time)}</div>
       <div><span>المكان</span>${esc(r.place)}</div>
